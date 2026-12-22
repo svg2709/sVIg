@@ -29,8 +29,8 @@ test('default config applies legion_y540_6gb with exact hardware-safe settings',
   assert.equal(cfg.graphics?.fg_multiplier, '2x');
   assert.equal(cfg.graphics?.latency_mode, 'reflex_boost');
   assert.equal(cfg.graphics?.low_memory, 'on');
-  assert.equal(cfg.graphics?.vram_limit, '85');
-  assert.equal(cfg.graphics?.card_budget, '5120');
+  assert.equal(cfg.graphics?.vram_limit, '90');
+  assert.equal(cfg.graphics?.card_budget, '5376');
   assert.equal(cfg.graphics?.stream_budget, '3200');
   assert.equal(cfg.graphics?.ui_half, 'off');
   assert.equal(cfg.graphics?.prewarm_tier, 'full');

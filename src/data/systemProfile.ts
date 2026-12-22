@@ -1,6 +1,6 @@
 import { ConfigDoc, QuickModeId, ScenarioId } from './types';
 
-export const SVIG_VERSION = '0.8.1-svig.dev';
+export const SVIG_VERSION = '0.8.2-svig.dev';
 export const FASTFETCH_IMAGE_PATH = '/assets/aistudio/_88843852-C735-42E7-8EE0-7BC2E7B7695C__2eecd532.png';
 
 export const SYSTEM_SPEC = {
@@ -15,7 +15,7 @@ export const SYSTEM_SPEC = {
   gpuArch: 'Turing TU116 (no Tensor / no RT Cores)',
   vramTotalGiB: 5.83,
   vramTotalMiB: 5970,
-  vramCapMiB: 5120,
+  vramCapMiB: 5376,
   ramTotalGiB: 15.88,
   ramSnapshotUsedGiB: 7.36,
   swapTotalGiB: 9.0,
@@ -159,8 +159,15 @@ export function simulateTelemetry(config: ConfigDoc, scenarioId: ScenarioId): Te
   const is4k = d.resolution === '3840x2160';
   const scaleMeta = FSR_SCALES.find((s) => s.id === (g.upscaler_mode ?? 'quality')) ?? FSR_SCALES[2];
   const streamBudget = Number(g.stream_budget || '3200');
-  const cardBudget = Number(g.card_budget || '5120');
-  const vramCapMiB = Math.max(2048, Math.min(SYSTEM_SPEC.vramTotalMiB, Number.isFinite(cardBudget) && cardBudget > 0 ? cardBudget : 5120));
+  const pctNum = Number(g.vram_limit);
+  const cardBudget = Number(g.card_budget || '0');
+  const rawCap =
+    Number.isFinite(cardBudget) && cardBudget > 0
+      ? cardBudget
+      : Number.isFinite(pctNum) && pctNum >= 50 && pctNum <= 95
+      ? Math.round((SYSTEM_SPEC.vramTotalMiB * pctNum) / 100)
+      : SYSTEM_SPEC.vramCapMiB;
+  const vramCapMiB = Math.max(2048, Math.min(SYSTEM_SPEC.vramTotalMiB, rawCap));
 
   const fgActive = g.fg_multiplier && g.fg_multiplier !== 'off';
   const fgMultiplier = fgActive ? Math.max(1, Number(String(g.fg_multiplier).replace('x', '')) || 1) : 1;

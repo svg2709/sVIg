@@ -384,13 +384,27 @@ fn archive(objects: &[PathBuf], lib: &Path) {
     assert!(status.success(), "libopus: {archiver} failed");
 }
 
+fn strip_verbatim(path: PathBuf) -> PathBuf {
+    #[cfg(windows)]
+    {
+        if let Some(s) = path.to_str()
+            && let Some(rest) = s.strip_prefix(r"\\?\")
+            && rest.len() >= 3
+            && rest.as_bytes()[1] == b':'
+        {
+            return PathBuf::from(rest);
+        }
+    }
+    path
+}
+
 fn build_opus(compiler: Compiler, out_dir: &Path) {
     let root = Path::new(env!("CARGO_MANIFEST_DIR"))
         .join("..")
         .join("..")
         .join("third-party")
         .join("opus-1.5.2");
-    let root = root.canonicalize().unwrap_or(root);
+    let root = strip_verbatim(root.canonicalize().unwrap_or(root));
     println!("cargo:rerun-if-changed={}", root.display());
     assert!(
         root.join("include").join("opus.h").exists(),
@@ -470,7 +484,7 @@ fn main() {
         println!("cargo:warning=libopus: {cc} is not clang-cl; the pure-Rust Opus decoder is used");
         return;
     };
-    let out_dir = PathBuf::from(std::env::var_os("OUT_DIR").unwrap());
+    let out_dir = strip_verbatim(PathBuf::from(std::env::var_os("OUT_DIR").unwrap()));
     build_opus(compiler, &out_dir);
     println!("cargo:rustc-cfg=native_opus");
     println!("cargo:rustc-link-search=native={}", out_dir.display());

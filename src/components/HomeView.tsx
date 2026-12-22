@@ -333,6 +333,35 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 style={{ width: `${telemetry.vramPctOfTotal}%` }}
               />
             </div>
+            <div className="flex items-center justify-between gap-1 pt-0.5">
+              {([
+                ['85', '5120', '85%'],
+                ['90', '5376', '90%'],
+                ['95', '5632', '95%'],
+              ] as const).map(([pct, mb, label]) => {
+                const active = (config.graphics?.vram_limit ?? '90') === pct;
+                return (
+                  <button
+                    key={pct}
+                    type="button"
+                    aria-label={`Set VRAM cap to ${label} (${mb} MB)`}
+                    onClick={() =>
+                      onApplyFix([
+                        { section: 'graphics', key: 'vram_limit', value: pct },
+                        { section: 'graphics', key: 'card_budget', value: mb },
+                      ])
+                    }
+                    className={`flex-1 py-0.5 rounded text-[11px] font-mono transition-colors cursor-pointer ${
+                      active
+                        ? 'bg-[#FF5FA2]/20 text-[#FF9BC4] border border-[#FF5FA2]/50'
+                        : 'text-[#958CA3] hover:text-[#F7F2EE] border border-[#2E2840]'
+                    }`}
+                  >
+                    {label}
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
           {/* System RAM Meter */}
