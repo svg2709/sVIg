@@ -376,6 +376,11 @@ fn hints(root: &Path) -> Vec<PathBuf> {
             }
         }
     }
+    // 3. Default sVIg install path if present on disk
+    let default_game = PathBuf::from(r"D:\Games\GTA VI");
+    if default_game.is_dir() && !candidates.contains(&default_game) {
+        candidates.push(default_game);
+    }
     candidates
 }
 

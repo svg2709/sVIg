@@ -5,7 +5,8 @@
 
 [meta]
 console = "series-s"
-profile = "custom"
+profile = "legion_y540_6gb"
+game_dir = 'D:\Games\GTA VI'
 
 [graphics]
 upscaler = "fsr"

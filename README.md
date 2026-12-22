@@ -13,11 +13,11 @@ Tailored fork of **larp-more-better (`v0.8.1`)** customized for **Lenovo Legion 
 ## What's Included in This Repo
 1. **Full Native Rust Workspace** (`Cargo.toml`, `apps/`, `crates/`, `launcher/`)
    - Launcher rebranded to **`sVIg`** (`launcher/apps/larp-launcher/src/`).
-   - Default `lmb.toml` and `presets/legion_y540_*.toml` (`1080p Fidelity`, `1440p Crisp HDR`, `1080p Max Smooth`) using `series-s`, FSR Upscaling + FSR 2x Frame Generation + Reflex Boost, HDR10 (`renodx`), full textures, Turing VRS, 16x AF, CAS sharpening, Ultimate Edition, Vice City Pack, full shader prewarm, and RTX-only features turned off.
+   - Default `lmb.toml` (`game_dir = 'D:\Games\GTA VI'`) and `presets/legion_y540_*.toml` (`1080p Fidelity`, `1440p Crisp HDR`, `1080p Max Smooth`) using `series-s`, FSR Upscaling + FSR 2x Frame Generation + Reflex Boost, HDR10 (`renodx`), full textures, Turing VRS, 16x AF, CAS sharpening, Ultimate Edition, Vice City Pack, full shader prewarm, and RTX-only features turned off.
 2. **Automated GitHub Releases** (`.github/workflows/svig-release.yml`)
    - Runs on `windows-latest` on every push to `main` (or manually via `workflow_dispatch`).
-   - Compiles **strictly from this repository** (no external cloning) with `RUSTFLAGS="-C target-cpu=x86-64-v3"`.
-   - Auto-bumps the version to `0.8.2-svig.<run_number>`, generates `BUILD.txt` and `SHA256SUMS.txt`, and publishes a GitHub Release with `sVIg.exe`, `bin/larp.exe`, `lmb.toml`, and `presets/*.toml`.
+   - Compiles **strictly from this repository** (no external cloning) with Rust `1.98.1` and `RUSTFLAGS="-C target-cpu=x86-64-v3 -A dead_code"`.
+   - Auto-bumps the version to `0.8.3-svig.<run_number>`, generates `bin/version.json`, `BUILD.txt`, and `SHA256SUMS.txt`, and publishes a GitHub Release with `sVIg-0.8.3-svig.<N>-win-x64-y540.zip` and `SHA256SUMS.txt`.
 3. **Interactive Web Preview** (`src/`, port `3000`)
    - Live browser preview matching `sVIg`'s pink-accented Dusk dark theme with the 3-mode quick switcher, on-the-go FSR scale switcher, 4-scenario VRAM/RAM/CPU/FPS simulator, `-144 mV` undervolt reminder, KernelOS 11 23H2 / 9 GiB swap / TU116 advisories, VISE Mod Manager, 55-entry Achievements catalog, and `lmb.toml` / `env.ini` / `.cmd` exporter.
 
@@ -30,7 +30,7 @@ npm run build    # vite build
 ```
 
 ## Building Native Windows Binaries
-Push to `main` (or trigger **Actions → sVIg Release → Run workflow**) on GitHub. Download the latest `sVIg-0.8.2-svig.<N>-win-x64-y540.zip` from the **Releases** tab.
+Push to `main` (or trigger **Actions → sVIg Release → Run workflow**) on GitHub. Download the latest `sVIg-0.8.3-svig.<N>-win-x64-y540.zip` (and optional `SHA256SUMS.txt`) from the **Releases** tab, extract it, and run `sVIg.exe`.
 
 ## License
 Licensed under **GPL-3.0-or-later** — see [LICENSE](LICENSE).

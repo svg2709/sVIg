@@ -1,0 +1,85 @@
+﻿2026-12-22T12:02:12.6404238Z ##[group]Run Swatinem/rust-cache@v2
+2026-12-22T12:02:12.6404972Z with:
+2026-12-22T12:02:12.6405470Z   workspaces: . -> target
+launcher -> launcher/target
+
+2026-12-22T12:02:12.6405993Z   key: svig-x86-64-v3
+2026-12-22T12:02:12.6406405Z   prefix-key: v0-rust
+2026-12-22T12:02:12.6406871Z   add-job-id-key: true
+2026-12-22T12:02:12.6407329Z   add-rust-environment-hash-key: true
+2026-12-22T12:02:12.6407854Z   cache-targets: true
+2026-12-22T12:02:12.6408363Z   cache-all-crates: false
+2026-12-22T12:02:12.6408807Z   cache-workspace-crates: false
+2026-12-22T12:02:12.6409326Z   save-if: true
+2026-12-22T12:02:12.6409716Z   cache-provider: github
+2026-12-22T12:02:12.6410137Z   cache-bin: true
+2026-12-22T12:02:12.6410526Z   lookup-only: false
+2026-12-22T12:02:12.6410875Z   cmd-format: {0}
+2026-12-22T12:02:12.6411276Z env:
+2026-12-22T12:02:12.6411639Z   CARGO_TERM_COLOR: always
+2026-12-22T12:02:12.6412042Z   LARP_DXC_JOBS: 4
+2026-12-22T12:02:12.6413127Z   RUSTFLAGS: -C target-cpu=x86-64-v3
+2026-12-22T12:02:12.6413782Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-22T12:02:12.6414137Z   CARGO_INCREMENTAL: 0
+2026-12-22T12:02:12.6414426Z ##[endgroup]
+2026-12-22T12:02:26.9566120Z ##[group]Cache Configuration
+2026-12-22T12:02:26.9566840Z Cache Provider:
+2026-12-22T12:02:26.9567977Z     github
+2026-12-22T12:02:26.9568592Z Workspaces:
+2026-12-22T12:02:26.9568926Z     D:\a\sVIg\sVIg
+2026-12-22T12:02:26.9569695Z     D:\a\sVIg\sVIg\launcher
+2026-12-22T12:02:26.9570183Z Cache Paths:
+2026-12-22T12:02:26.9570599Z     C:\Users\runneradmin\.cargo\bin
+2026-12-22T12:02:26.9571189Z     C:\Users\runneradmin\.cargo\.crates.toml
+2026-12-22T12:02:26.9571715Z     C:\Users\runneradmin\.cargo\.crates2.json
+2026-12-22T12:02:26.9572195Z     C:\Users\runneradmin\.cargo\registry
+2026-12-22T12:02:26.9572720Z     C:\Users\runneradmin\.cargo\git
+2026-12-22T12:02:26.9573171Z     D:\a\sVIg\sVIg\target
+2026-12-22T12:02:26.9573583Z     D:\a\sVIg\sVIg\launcher\launcher\target
+2026-12-22T12:02:26.9574083Z Restore Key:
+2026-12-22T12:02:26.9574637Z     v0-rust-svig-x86-64-v3-release-windows-Windows_NT-x64-58e0478a
+2026-12-22T12:02:26.9575291Z Cache Key:
+2026-12-22T12:02:26.9575834Z     v0-rust-svig-x86-64-v3-release-windows-Windows_NT-x64-58e0478a-fbb0ba4b
+2026-12-22T12:02:26.9576457Z .. Prefix:
+2026-12-22T12:02:26.9576946Z   - v0-rust-svig-x86-64-v3-release-windows-Windows_NT-x64
+2026-12-22T12:02:26.9577535Z .. Environment considered:
+2026-12-22T12:02:26.9577966Z   - Rust Versions:
+2026-12-22T12:02:26.9578486Z     - 1.100.1 x86_64-pc-windows-msvc 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+2026-12-22T12:02:26.9579195Z     - 1.98.1 x86_64-pc-windows-msvc 48a229ceaefd4985c50990b14116b6d856af0985
+2026-12-22T12:02:26.9579873Z   - CARGO_HOME
+2026-12-22T12:02:26.9580259Z   - CARGO_INCREMENTAL
+2026-12-22T12:02:26.9580651Z   - CARGO_TERM_COLOR
+2026-12-22T12:02:26.9581042Z   - RUSTFLAGS
+2026-12-22T12:02:26.9581479Z .. Lockfiles considered:
+2026-12-22T12:02:26.9581956Z   - D:\a\sVIg\sVIg\.cargo\config.toml
+2026-12-22T12:02:26.9582501Z   - D:\a\sVIg\sVIg\apps\larp\Cargo.toml
+2026-12-22T12:02:26.9583478Z   - D:\a\sVIg\sVIg\Cargo.lock
+2026-12-22T12:02:26.9584016Z   - D:\a\sVIg\sVIg\crates\larp-core\Cargo.toml
+2026-12-22T12:02:26.9584631Z   - D:\a\sVIg\sVIg\crates\larp-deflate\Cargo.toml
+2026-12-22T12:02:26.9585253Z   - D:\a\sVIg\sVIg\crates\larp-formats\Cargo.toml
+2026-12-22T12:02:26.9585806Z   - D:\a\sVIg\sVIg\crates\larp-game\Cargo.toml
+2026-12-22T12:02:26.9586351Z   - D:\a\sVIg\sVIg\crates\larp-gpu\Cargo.toml
+2026-12-22T12:02:26.9586911Z   - D:\a\sVIg\sVIg\crates\larp-hle\Cargo.toml
+2026-12-22T12:02:26.9587442Z   - D:\a\sVIg\sVIg\crates\larp-ingame-ui\Cargo.toml
+2026-12-22T12:02:26.9588024Z   - D:\a\sVIg\sVIg\crates\larp-loader\Cargo.toml
+2026-12-22T12:02:26.9588563Z   - D:\a\sVIg\sVIg\crates\larp-pe\Cargo.toml
+2026-12-22T12:02:26.9589144Z   - D:\a\sVIg\sVIg\crates\larp-pipeline\Cargo.toml
+2026-12-22T12:02:26.9589724Z   - D:\a\sVIg\sVIg\crates\larp-recomp\Cargo.toml
+2026-12-22T12:02:26.9590298Z   - D:\a\sVIg\sVIg\crates\larp-settings-core\Cargo.toml
+2026-12-22T12:02:26.9594806Z   - D:\a\sVIg\sVIg\crates\larp-shader\Cargo.toml
+2026-12-22T12:02:26.9595390Z   - D:\a\sVIg\sVIg\crates\larp-tracy\Cargo.toml
+2026-12-22T12:02:26.9595966Z   - D:\a\sVIg\sVIg\crates\larp-ui-d3d12\Cargo.toml
+2026-12-22T12:02:26.9596563Z   - D:\a\sVIg\sVIg\crates\larp-ui\Cargo.toml
+2026-12-22T12:02:26.9597104Z   - D:\a\sVIg\sVIg\crates\larp-weather\Cargo.toml
+2026-12-22T12:02:26.9597651Z   - D:\a\sVIg\sVIg\launcher\.cargo\config.toml
+2026-12-22T12:02:26.9598313Z   - D:\a\sVIg\sVIg\launcher\apps\larp-launcher\Cargo.toml
+2026-12-22T12:02:26.9598870Z   - D:\a\sVIg\sVIg\launcher\Cargo.lock
+2026-12-22T12:02:26.9599487Z   - D:\a\sVIg\sVIg\launcher\crates\larp-settings-core\Cargo.toml
+2026-12-22T12:02:26.9600148Z   - D:\a\sVIg\sVIg\launcher\crates\larp-settings\Cargo.toml
+2026-12-22T12:02:26.9600758Z   - D:\a\sVIg\sVIg\launcher\crates\larp-ui-d3d12\Cargo.toml
+2026-12-22T12:02:26.9601386Z   - D:\a\sVIg\sVIg\launcher\crates\larp-ui\Cargo.toml
+2026-12-22T12:02:26.9601935Z   - D:\a\sVIg\sVIg\rust-toolchain.toml
+2026-12-22T12:02:26.9602790Z ##[endgroup]
+2026-12-22T12:02:26.9603029Z 
+2026-12-22T12:02:26.9603582Z ... Restoring cache ...
+2026-12-22T12:02:27.3903929Z No cache found.

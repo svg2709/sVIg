@@ -13,11 +13,9 @@ use std::{
 
 pub fn display_name(name: &str) -> &str {
     match name {
-        "ps5_pro" => "PS5 Pro",
-        "series_x" => "Series X",
-        "series_s" => "Series S",
-        "low_spec_8gb" => "Low-Spec 8GB",
-        "high_end_pc" => "High-End PC",
+        "legion_y540_6gb" => "1080p Fidelity",
+        "legion_y540_1440p_hdr" => "1440p Crisp HDR",
+        "legion_y540_max_smooth" => "1080p Max Smooth",
         name => name,
     }
 }
@@ -70,6 +68,13 @@ pub fn discover(root: &Path) -> Vec<Preset> {
         .collect();
     paths.sort();
     for path in paths {
+        let stem = path.file_stem().and_then(|s| s.to_str()).unwrap_or("");
+        if BUILTIN_PRESETS
+            .iter()
+            .any(|preset| preset.name.eq_ignore_ascii_case(stem))
+        {
+            continue;
+        }
         if is_toml(&path)
             && let Ok(mut imported) = read_preset(&path)
         {
@@ -181,8 +186,10 @@ pub fn find<'a>(presets: &'a [Preset], name: &str) -> Option<&'a Preset> {
         })
         .or_else(|| {
             let id = match LmbConfig::canonical_profile_name(name)? {
-                "low-end" | "low-spec" => "low_spec_8gb",
-                "high-end" => "high_end_pc",
+                "legion-y540-6gb" | "ps5-pro" | "series-x" | "series-s" | "low-end"
+                | "low-spec" => "legion_y540_6gb",
+                "legion-y540-1440p-hdr" | "high-end" => "legion_y540_1440p_hdr",
+                "legion-y540-max-smooth" => "legion_y540_max_smooth",
                 _ => return None,
             };
             presets.iter().find(|preset| preset.name == id)

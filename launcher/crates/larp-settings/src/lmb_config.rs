@@ -993,6 +993,15 @@ impl LmbConfig {
     pub fn canonical_profile_name(name: &str) -> Option<&'static str> {
         let norm = name.trim().to_ascii_lowercase().replace('_', "-");
         match norm.as_str() {
+            "legion-y540-6gb" | "1080p-fidelity" | "1080p fidelity" | "fidelity" => {
+                Some("legion-y540-6gb")
+            }
+            "legion-y540-1440p-hdr" | "1440p-crisp-hdr" | "1440p crisp hdr" | "hdr" => {
+                Some("legion-y540-1440p-hdr")
+            }
+            "legion-y540-max-smooth" | "1080p-max-smooth" | "1080p max smooth" | "smooth" => {
+                Some("legion-y540-max-smooth")
+            }
             "low-end" | "low end" | "low-end pc" | "low end pc" | "low-end (6 gb)" | "low" => {
                 Some("low-end")
             }
@@ -1009,7 +1018,7 @@ impl LmbConfig {
             "high-end" | "high end" | "high-end pc" | "high end pc" | "cinematic" | "ultra" => {
                 Some("high-end")
             }
-            "default" | "auto" => Some("ps5-pro"),
+            "default" | "auto" => Some("legion-y540-6gb"),
             "custom" => Some("custom"),
             _ => None,
         }
@@ -1044,11 +1053,10 @@ impl LmbConfig {
                     });
                     return Ok(());
                 }
-                "ps5-pro" => "ps5_pro",
-                "series-x" => "series_x",
-                "series-s" => "series_s",
-                "low-spec" | "low-end" => "low_spec_8gb",
-                "high-end" => "high_end_pc",
+                "legion-y540-6gb" | "ps5-pro" | "series-x" | "series-s" | "low-spec"
+                | "low-end" => "legion_y540_6gb",
+                "legion-y540-1440p-hdr" | "high-end" => "legion_y540_1440p_hdr",
+                "legion-y540-max-smooth" => "legion_y540_max_smooth",
                 _ => unreachable!(),
             }
         };

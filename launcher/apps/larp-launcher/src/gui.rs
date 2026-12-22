@@ -13,7 +13,7 @@ use larp_settings_core::{
     pipeline::EffectivePipeline,
     presets::{self, BUILTIN_PRESETS, Preset},
     registry::{SearchHit, SurfaceFilter, search_settings},
-    toml::LmbDoc,
+    toml::{LmbDoc, LmbValue},
 };
 use larp_ui::{
     hits::{HitMap, Part},
@@ -54,9 +54,9 @@ use rows::{Kind, ROWS, Section};
 const TABS: [&str; 9] = [
     "Home",
     "Graphics",
-    "Display & HDR",
+    "Display",
     "Controls",
-    "Overlay & HUD",
+    "Overlay",
     "Experimental",
     "Pre-Launch",
     "Mods",
@@ -177,6 +177,22 @@ const MFG_INSTALL: u32 = 2058;
 const MFG_REMOVE: u32 = 2059;
 const HEALTH_ROW: u32 = 2060;
 const MFG_DOWNLOAD: u32 = 2080;
+const HOME_FSR_BASE: u32 = 2081;
+const HOME_VRAM_BASE: u32 = 2087;
+const HOME_PREWARM_ESSENTIAL: u32 = 2090;
+const HOME_FSR_SCALES: [(&str, &str); 6] = [
+    ("native", "Native"),
+    ("ultra-quality", "Ultra Q"),
+    ("quality", "Quality"),
+    ("balanced", "Balanced"),
+    ("perf", "Perf"),
+    ("ultra-perf", "Ultra Perf"),
+];
+const HOME_VRAM_CAPS: [(&str, i64, &str); 3] = [
+    ("85", 5120, "85% · 5120 MB"),
+    ("90", 5376, "90% · 5376 MB"),
+    ("95", 5632, "95% · 5632 MB"),
+];
 const ACH_ITEM_BASE: u32 = 2100;
 const CHOICE: u32 = 2700;
 const TEMPLATE: u32 = 3000;
@@ -1248,14 +1264,7 @@ impl AppState {
         self.presets.iter().position(|preset| preset.name == name)
     }
     fn recommended(&self) -> usize {
-        let key = preflight::recommended_profile_for_vram(self.hw.dedicated_mib);
-        match key {
-            "ps5-pro" => 0,
-            "series-s" => 2,
-            "low-spec" | "low-end" => 3,
-            "high-end" => 4,
-            _ => 1,
-        }
+        0
     }
     fn apply_template(&mut self, preset: &Preset) -> Result<()> {
         let name = preset_library::display_name(&preset.name);
@@ -3259,6 +3268,42 @@ impl AppState {
             OVERLAY_PAGE => self.goto(Overlay),
             HOME_DLC_ULTIMATE | HOME_DLC_VICE_CITY if self.writable() => {
                 self.toggle_home_dlc(id)?
+            }
+            HOME_FSR_BASE..=2086 if self.writable() => {
+                if let Some(&(mode, label)) = HOME_FSR_SCALES.get((id - HOME_FSR_BASE) as usize) {
+                    self.save_now(&format!("FSR {label} selected"), |cfg| {
+                        cfg.edit_document(|doc| {
+                            doc.set("graphics", "upscaler", "fsr");
+                            doc.set("graphics", "upscaler_mode", mode);
+                        });
+                        Ok(())
+                    })?;
+                }
+            }
+            HOME_VRAM_BASE..=2089 if self.writable() => {
+                if let Some(&(pct, mib, _)) = HOME_VRAM_CAPS.get((id - HOME_VRAM_BASE) as usize) {
+                    self.save_now(&format!("VRAM cap set to {pct}% ({mib} MB)"), |cfg| {
+                        cfg.edit_document(|doc| {
+                            doc.set("graphics", "vram_limit", pct);
+                            doc.set("graphics", "card_budget", LmbValue::Int(mib));
+                        });
+                        Ok(())
+                    })?;
+                }
+            }
+            HOME_PREWARM_ESSENTIAL if self.writable() => {
+                let is_essential = self
+                    .settings
+                    .get("graphics", "prewarm_tier")
+                    .and_then(|v| v.as_str())
+                    .is_some_and(|v| v.eq_ignore_ascii_case("essential"));
+                let next = if is_essential { "full" } else { "essential" };
+                self.save_now(&format!("Shader prewarm set to {next}"), |cfg| {
+                    cfg.edit_document(|doc| {
+                        doc.set("graphics", "prewarm_tier", next);
+                    });
+                    Ok(())
+                })?;
             }
             MFG_DOWNLOAD => self.download_mfg_unlocker(|| {
                 mfg_unlocker::RELEASE.download(&updater::WinHttpClient)

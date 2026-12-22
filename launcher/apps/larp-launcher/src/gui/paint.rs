@@ -32,7 +32,7 @@ const GUARD_H: f32 = 103.;
 const OPTION_H: f32 = 38.;
 pub(super) const SIDE_X: f32 = 844.;
 pub(super) const SIDE_W: f32 = 388.;
-const TAB_W: [f32; TABS.len()] = [70., 96., 130., 96., 132., 130., 112., 70., 72.];
+const TAB_W: [f32; TABS.len()] = [74., 102., 90., 98., 92., 138., 124., 76., 78.];
 
 pub(super) fn ty(size: f32) -> TypeToken {
     let size = size.max(16.5);
@@ -90,11 +90,11 @@ fn shade(img: &mut image::RgbaImage, s: f32, x: f32, y: f32, left: f32, floor: f
     }
 }
 pub(crate) fn tab_rects(x: f32, y: f32) -> [Rect; TABS.len()] {
-    let total: f32 = TAB_W.iter().sum::<f32>() + 10. * (TABS.len() - 1) as f32;
+    let total: f32 = TAB_W.iter().sum::<f32>() + 8. * (TABS.len() - 1) as f32;
     let mut left = x + 1236. - total;
     std::array::from_fn(|i| {
         let r = Rect::new(left, y + 18., TAB_W[i], 44.);
-        left += TAB_W[i] + 10.;
+        left += TAB_W[i] + 8.;
         r
     })
 }
@@ -212,10 +212,10 @@ impl AppState {
         });
         p.border(
             Rect::new(x, y, w, h).inset(-3., -3.),
-            CYAN,
+            PINK,
             2.,
             14.,
-            Some((CYAN.alpha(0.22), 6.)),
+            Some((PINK.alpha(0.24), 6.)),
         );
     }
     pub(super) fn button(&mut self, p: &mut Painter, id: u32, r: Rect, s: &str, active: bool) {
@@ -226,7 +226,7 @@ impl AppState {
             p.rect(
                 r,
                 if active {
-                    CYAN
+                    PINK
                 } else if self.highlighted(id) {
                     Rgba::hex(0x36314c)
                 } else {
@@ -262,7 +262,7 @@ impl AppState {
     pub(super) fn toggle(&mut self, p: &mut Painter, id: u32, x: f32, y: f32, on: bool) {
         let t = if on { 24. } else { 0. };
         let dx = self.spring(1000 + id, t, t, SPRING_TOGGLE);
-        let (track, knob) = if on { (CYAN, BASE) } else { (LINE, WHITE) };
+        let (track, knob) = if on { (PINK, BASE) } else { (LINE, WHITE) };
         p.rect(Rect::new(x, y, 54., 30.), track, 15.);
         p.rect(Rect::new(x + 4. + dx, y + 4., 22., 22.), knob, 11.)
     }
@@ -280,48 +280,47 @@ impl AppState {
         let selected = self.selected();
         let recommended = self.recommended();
         let n = BUILTIN_PRESETS.len() as f32;
-        let gap = 10.;
-        let card_w = ((1186. - gap * (n - 1.)) / n).floor();
+        let gap = 12.;
+        let card_w = ((1184. - gap * (n - 1.)) / n).floor();
         let stride = card_w + gap;
         for (i, preset) in BUILTIN_PRESETS.iter().enumerate() {
             let name = preset_library::display_name(&preset.name);
             let subtitle = match preset.name.as_str() {
-                "ps5_pro" | "high_end_pc" if self.beer_rr_offered() => "Beer RR · 2× FG",
-                "ps5_pro" | "high_end_pc" => "Balanced RR · 2× FG",
-                "series_x" => "Quality · 2× FG",
-                "series_s" => "Balanced · 2× FG",
-                _ => "8 GB VRAM · 2× FG",
+                "legion_y540_6gb" => "Default · FSR Quality · 3200 MB stream",
+                "legion_y540_1440p_hdr" => "Native 1440p · FSR Balanced · CAS 0.7",
+                "legion_y540_max_smooth" => "FSR Perf · 2800 MB · Lowest stutter",
+                _ => "Legion Y540 · 2× FG",
             };
-            let r = Rect::new(x + i as f32 * stride, y, card_w, 110.);
+            let r = Rect::new(x + i as f32 * stride, y, card_w, 92.);
             let on = selected == Some(i);
             let rec = recommended == i;
-            p.rect(r, if on { Rgba::hex(0x14353e) } else { PANEL }, 16.);
+            p.rect(r, if on { Rgba::hex(0x3a1c2e) } else { PANEL }, 14.);
             p.border(
                 r,
                 if on {
-                    CYAN
+                    PINK
                 } else if rec {
                     AMBER.alpha(0.7)
                 } else {
                     LINE
                 },
                 if on || rec { 2. } else { 1. },
-                16.,
+                14.,
                 None,
             );
             if rec {
-                label(p, "RECOMMENDED", r.x + 17., y + 26., 12., AMBER);
+                label(p, "RECOMMENDED", r.x + 17., y + 23., 12., AMBER);
             }
             if on {
-                p.rect(Rect::new(r.right() - 28., y + 15., 11., 11.), CYAN, 6.);
+                p.rect(Rect::new(r.right() - 28., y + 14., 10., 10.), PINK, 5.);
             }
             let title = fit(p, name, r.w - 30., 18.);
-            label(p, &title, r.x + 15., y + 59., 18., WHITE);
+            label(p, &title, r.x + 16., y + 51., 18., WHITE);
             let mut token = ty(16.5);
-            while token.size > 12. && p.measure(subtitle, token, false) > r.w - 26. {
+            while token.size > 12. && p.measure(subtitle, token, false) > r.w - 28. {
                 token.size -= 0.5;
             }
-            p.text(subtitle, r.x + 15., y + 88., token, SUB, false);
+            p.text(subtitle, r.x + 16., y + 76., token, SUB, false);
             if enabled {
                 p.hit(PRESET + i as u32, Part::Button, r);
                 self.mark(p, PRESET + i as u32, r);
@@ -480,10 +479,10 @@ impl AppState {
             BASE.with_alpha(249),
             0.,
         );
-        let badge = Rect::new(x + 47., y + 25., 46., 30.);
+        let badge = Rect::new(x + 47., y + 25., 62., 30.);
         p.gradient(badge, GRAD, 45., 8.);
-        p.text_center("LMB", badge.x + badge.w * 0.5, y + 47., ty(14.), DARK);
-        label(p, "LAUNCHER", badge.right() + 11., y + 48., 22., WHITE);
+        p.text_center("sVIg", badge.x + badge.w * 0.5, y + 47., ty(15.), DARK);
+        label(p, "Y540", badge.right() + 12., y + 48., 20., SUB);
         if (self.game_running && self.page != Page::Home) || self.launch.is_some() {
             self.banner_strip(p, Rect::new(x + 35., y + 66., 1210., 34.), &Banner {
                 text: "Game is running — edit settings in F10 (changes reload automatically when you exit)".into(),
@@ -581,29 +580,28 @@ impl AppState {
     }
     fn home(&mut self, p: &mut Painter, x: f32, y: f32) {
         if !self.logo_art {
-            label(p, "Larp More Better", x + 48., y + 210., 46., WHITE);
-            label(p, "Launcher", x + 48., y + 274., 57., PINK);
+            label(p, "sVIg", x + 48., y + 152., 58., WHITE);
+            label(p, "Legion Y540", x + 48., y + 206., 34., PINK);
         }
         self.button(
             p,
             PLAY,
-            Rect::new(x + 48., y + 318., 304., 72.),
+            Rect::new(x + 48., y + 228., 296., 68.),
             "PLAY",
             false,
         );
         if self.cfg.achievements.enabled {
-            self.paint_home_trophy_pill(p, Rect::new(x + 368., y + 318., 256., 72.));
+            self.paint_home_trophy_pill(p, Rect::new(x + 358., y + 228., 266., 68.));
         }
         let sub = fit(p, &self.subtitle(), 560., 17.);
-        label(p, &sub, x + 50., y + 420., 17., SUB);
+        label(p, &sub, x + 50., y + 322., 17., SUB);
         if let Some(game) = &self.game {
-            let name = game
+            let path = game
                 .parent()
-                .and_then(|d| d.file_name())
-                .map(|n| n.to_string_lossy().into_owned())
-                .unwrap_or_default();
-            let t = fit(p, &name, 560., 15.);
-            label(p, &t, x + 50., y + 448., 15., SUB.alpha(0.7));
+                .map(|d| d.display().to_string())
+                .unwrap_or_else(|| game.display().to_string());
+            let t = fit(p, &path, 560., 15.);
+            label(p, &t, x + 50., y + 346., 15., SUB.alpha(0.75));
         }
         let mods_pill_text = if self.cfg.mods.clean_launch {
             "Clean Session ON · Mods bypassed".to_string()
@@ -621,7 +619,7 @@ impl AppState {
         self.button(
             p,
             HOME_MODS_PILL,
-            Rect::new(x + 48., y + 466., mods_pw, 36.),
+            Rect::new(x + 48., y + 362., mods_pw, 34.),
             &mods_pill_text,
             self.cfg.mods.clean_launch,
         );
@@ -637,7 +635,7 @@ impl AppState {
             } else {
                 1.
             };
-            if slot + rows > 3. {
+            if slot + rows > 2. {
                 break;
             }
             let height = if is_release_update {
@@ -652,9 +650,9 @@ impl AppState {
             );
             slot += rows;
         }
-        let health = Rect::new(x + 640., y + 230., 592., 280.);
+        let health = Rect::new(x + 640., y + 186., 592., 206.);
         let health_hover = self.health_panel(p, health);
-        label(p, "Quality preset", x + 48., y + 531., 17., SUB);
+        label(p, "Quality preset", x + 48., y + 416., 17., SUB);
         if self.beer_rr_offered() {
             let on = beer_rr::is_on(&self.settings);
             let text = if on {
@@ -663,10 +661,70 @@ impl AppState {
                 beer_rr::PILL.to_string()
             };
             let w = p.measure(&text, ty(15.), false) + 32.;
-            self.button(p, BEER_RR, Rect::new(x + 200., y + 509., w, 32.), &text, on);
+            self.button(p, BEER_RR, Rect::new(x + 200., y + 394., w, 30.), &text, on);
         }
         let enabled = self.writable();
-        self.cards(p, x + 48., y + 551., enabled);
+        self.cards(p, x + 48., y + 428., enabled);
+
+        // FSR upscaling scale strip
+        label(p, "FSR upscaling scale", x + 48., y + 544., 16., SUB);
+        let active_fsr = self
+            .settings
+            .get("graphics", "upscaler_mode")
+            .and_then(|v| v.as_str())
+            .unwrap_or("quality")
+            .to_owned();
+        let fsr_w = 112.;
+        for (i, &(key, text)) in HOME_FSR_SCALES.iter().enumerate() {
+            let r = Rect::new(x + 48. + i as f32 * (fsr_w + 8.), y + 554., fsr_w, 36.);
+            let on = active_fsr.eq_ignore_ascii_case(key);
+            self.button(p, if enabled { HOME_FSR_BASE + i as u32 } else { 0 }, r, text, on);
+        }
+
+        // VRAM cap quick buttons (6 GB GTX 1660 Ti)
+        label(p, "VRAM cap (6 GB)", x + 788., y + 544., 16., SUB);
+        let active_vram = self
+            .settings
+            .get("graphics", "vram_limit")
+            .and_then(|v| v.as_str())
+            .unwrap_or("90")
+            .to_owned();
+        let vram_w = 142.;
+        for (i, &(pct, _, text)) in HOME_VRAM_CAPS.iter().enumerate() {
+            let r = Rect::new(x + 788. + i as f32 * (vram_w + 9.), y + 554., vram_w, 36.);
+            let on = active_vram == pct;
+            self.button(p, if enabled { HOME_VRAM_BASE + i as u32 } else { 0 }, r, text, on);
+        }
+
+        // -144 mV undervolt reminder strip
+        let uv_rect = Rect::new(x + 48., y + 604., 1184., 46.);
+        p.rect(uv_rect, PANEL.with_alpha(235), 12.);
+        p.border(uv_rect, PINK.alpha(0.35), 1., 12., None);
+        let uv_msg = fit(
+            p,
+            "-144 mV Undervolt · Watch stability during full shader prewarming (relax slightly or switch to essential if unstable).",
+            930.,
+            15.,
+        );
+        label(p, &uv_msg, uv_rect.x + 16., uv_rect.y + 29., 15., SUB);
+        let is_essential = self
+            .settings
+            .get("graphics", "prewarm_tier")
+            .and_then(|v| v.as_str())
+            .is_some_and(|v| v.eq_ignore_ascii_case("essential"));
+        let uv_btn_text = if is_essential {
+            "Essential active ✓"
+        } else {
+            "Switch to essential"
+        };
+        self.button(
+            p,
+            if enabled { HOME_PREWARM_ESSENTIAL } else { 0 },
+            Rect::new(uv_rect.right() - 210., uv_rect.y + 7., 196., 32.),
+            uv_btn_text,
+            is_essential,
+        );
+
         let mut left = x + 48.;
         let game = if self.game.is_some() {
             "Change game"
@@ -708,7 +766,7 @@ impl AppState {
         }
         for (id, text, active) in chips {
             let bw = (p.measure(&text, ty(16.), false) + 36.).min(520.);
-            self.button(p, id, Rect::new(left, y + 682., bw, 44.), &text, active);
+            self.button(p, id, Rect::new(left, y + 668., bw, 44.), &text, active);
             left += bw + 12.;
         }
         if let Some((top, check)) = health_hover {
@@ -744,8 +802,9 @@ impl AppState {
         let pr = Rect::new(r.right() - pw - 18., r.y + 14., pw, 28.);
         p.rect(pr, color.alpha(0.2), 14.);
         p.text_center(&pill, pr.x + pw * 0.5, pr.y + 20., ty(14.), color);
+        let max_rows = (((r.h - 62.) / 44.).floor().max(1.0) as usize).min(5);
         let mut hovered = None;
-        for (i, c) in checks.iter().take(5).enumerate() {
+        for (i, c) in checks.iter().take(max_rows).enumerate() {
             let top = r.y + 58. + i as f32 * 44.;
             let dot = match c.severity {
                 HealthSeverity::Critical => PINK,
@@ -815,11 +874,11 @@ impl AppState {
     }
     fn setup(&mut self, p: &mut Painter, x: f32, y: f32, n: u8) {
         let left = x + 96.;
-        label(p, "LARP MORE BETTER · SETUP", left, y + 113., 17., PINK);
+        label(p, "sVIg · SETUP", left, y + 113., 17., PINK);
         for i in 0..3 {
             p.rect(
                 Rect::new(left + i as f32 * 83., y + 145., 73., 5.),
-                if i < n { CYAN } else { LINE },
+                if i < n { PINK } else { LINE },
                 3.,
             );
         }
@@ -847,10 +906,10 @@ impl AppState {
                 for (i, dir) in titles.iter().take(3).enumerate() {
                     let r = Rect::new(left, y + 300. + i as f32 * 78., 1088., 66.);
                     let on = current.as_deref() == Some(dir.as_path());
-                    p.rect(r, if on { Rgba::hex(0x14353e) } else { PANEL }, 14.);
+                    p.rect(r, if on { Rgba::hex(0x3a1c2e) } else { PANEL }, 14.);
                     p.border(
                         r,
-                        if on { CYAN } else { LINE },
+                        if on { PINK } else { LINE },
                         if on { 2. } else { 1. },
                         14.,
                         None,

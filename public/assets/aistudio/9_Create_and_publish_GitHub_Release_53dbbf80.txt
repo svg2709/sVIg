@@ -1,0 +1,45 @@
+﻿2026-12-22T12:13:05.2647310Z ##[group]Run softprops/action-gh-release@v2
+2026-12-22T12:13:05.2647848Z with:
+2026-12-22T12:13:05.2648050Z   tag_name: v0.8.2-svig.2
+2026-12-22T12:13:05.2648285Z   name: sVIg v0.8.2-svig.2
+2026-12-22T12:13:05.2648520Z   generate_release_notes: true
+2026-12-22T12:13:05.2648744Z   make_latest: true
+2026-12-22T12:13:05.2651210Z   body: Automated **sVIg** build compiled directly from this repository for **Lenovo Legion Y540-15IRH** (`i5-9300H` `x86-64-v3` · `GTX 1660 Ti Mobile 6 GB` · `16 GB RAM` · `KernelOS 11 23H2`).
+
+### Included
+- `sVIg.exe` — Native Rust launcher customized for sVIg
+- `bin/larp.exe` — Native D3D12 engine (`x86-64-v3`, when enabled)
+- `lmb.toml` — Default GTX 1660 Ti 6 GB configuration (FSR 2x FG, Reflex Boost, HDR, Ultimate Edition, Vice City Pack, KBM primary)
+- `presets/legion_y540_*.toml` — 1080p Fidelity, 1440p Crisp HDR, and 1080p Max Smooth presets
+- `BUILD.txt` & `SHA256SUMS.txt`
+
+### Notes
+- Reminder: monitor your `-144 mV` i5-9300H undervolt during first-run full shader prewarming.
+- Check `BUILD.txt` for exact commit SHA and component status.
+
+2026-12-22T12:13:05.2653572Z   files: sVIg-0.8.2-svig.2-win-x64-y540.zip
+sVIg.exe
+SHA256SUMS.txt
+
+2026-12-22T12:13:05.2653904Z   overwrite_files: true
+2026-12-22T12:13:05.2656554Z   token: ***
+2026-12-22T12:13:05.2656740Z env:
+2026-12-22T12:13:05.2656919Z   CARGO_TERM_COLOR: always
+2026-12-22T12:13:05.2657146Z   LARP_DXC_JOBS: 4
+2026-12-22T12:13:05.2657355Z   RUSTFLAGS: -C target-cpu=x86-64-v3
+2026-12-22T12:13:05.2657610Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-22T12:13:05.2657857Z   CARGO_INCREMENTAL: 0
+2026-12-22T12:13:05.2658072Z   CACHE_ON_FAILURE: false
+2026-12-22T12:13:05.2658358Z   DXC: C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\x64\dxc.exe
+2026-12-22T12:13:05.2658670Z ##[endgroup]
+2026-12-22T12:13:05.5640732Z 👩‍🏭 Creating new GitHub release for tag v0.8.2-svig.2...
+2026-12-22T12:13:06.6783606Z Release 492783012 is not yet discoverable by tag v0.8.2-svig.2, retrying... (2 retries remaining)
+2026-12-22T12:13:08.0243751Z ⬆️ Uploading sVIg-0.8.2-svig.2-win-x64-y540.zip...
+2026-12-22T12:13:08.0246056Z ⬆️ Uploading sVIg.exe...
+2026-12-22T12:13:08.0247425Z ⬆️ Uploading SHA256SUMS.txt...
+2026-12-22T12:13:08.9501473Z ✅ Uploaded SHA256SUMS.txt
+2026-12-22T12:13:09.4290004Z ✅ Uploaded sVIg.exe
+2026-12-22T12:13:09.8902569Z ✅ Uploaded sVIg-0.8.2-svig.2-win-x64-y540.zip
+2026-12-22T12:13:09.8903182Z Finalizing release...
+2026-12-22T12:13:10.8657586Z Getting assets list...
+2026-12-22T12:13:11.0003668Z 🎉 Release ready at https://github.com/svg2709/sVIg/releases/tag/v0.8.2-svig.2

@@ -1,0 +1,17 @@
+﻿2026-12-22T12:02:05.4105567Z ##[group]Run $base = "0.8.2"
+2026-12-22T12:02:05.4106139Z [36;1m$base = "0.8.2"[0m
+2026-12-22T12:02:05.4106516Z [36;1m$run = "2"[0m
+2026-12-22T12:02:05.4106862Z [36;1m$version = "$base-svig.$run"[0m
+2026-12-22T12:02:05.4107904Z [36;1m$tag = "v$version"[0m
+2026-12-22T12:02:05.4108369Z [36;1m$sha = "49de91d1e5e955ece7e95ace50b73374e6427926".Substring(0, 7)[0m
+2026-12-22T12:02:05.4108960Z [36;1m"version=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Append[0m
+2026-12-22T12:02:05.4109497Z [36;1m"tag=$tag" | Out-File -FilePath $env:GITHUB_OUTPUT -Append[0m
+2026-12-22T12:02:05.4110000Z [36;1m"short_sha=$sha" | Out-File -FilePath $env:GITHUB_OUTPUT -Append[0m
+2026-12-22T12:02:05.4110520Z [36;1mWrite-Host "Release version: $version (tag: $tag, commit: $sha)"[0m
+2026-12-22T12:02:05.4649940Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-22T12:02:05.4650395Z env:
+2026-12-22T12:02:05.4650665Z   CARGO_TERM_COLOR: always
+2026-12-22T12:02:05.4650994Z   LARP_DXC_JOBS: 4
+2026-12-22T12:02:05.4651392Z   RUSTFLAGS: -C target-cpu=x86-64-v3
+2026-12-22T12:02:05.4651748Z ##[endgroup]
+2026-12-22T12:02:05.8405761Z Release version: 0.8.2-svig.2 (tag: v0.8.2-svig.2, commit: 49de91d)

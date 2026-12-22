@@ -1,0 +1,71 @@
+﻿2026-12-22T12:13:11.0412128Z Post job cleanup.
+2026-12-22T12:13:11.1847471Z ##[group]Cache Configuration
+2026-12-22T12:13:11.1848499Z Cache Provider:
+2026-12-22T12:13:11.1849294Z     github
+2026-12-22T12:13:11.1849672Z Workspaces:
+2026-12-22T12:13:11.1849947Z     D:\a\sVIg\sVIg
+2026-12-22T12:13:11.1850255Z     D:\a\sVIg\sVIg\launcher
+2026-12-22T12:13:11.1850572Z Cache Paths:
+2026-12-22T12:13:11.1850882Z     C:\Users\runneradmin\.cargo\bin
+2026-12-22T12:13:11.1851550Z     C:\Users\runneradmin\.cargo\.crates.toml
+2026-12-22T12:13:11.1851947Z     C:\Users\runneradmin\.cargo\.crates2.json
+2026-12-22T12:13:11.1852326Z     C:\Users\runneradmin\.cargo\registry
+2026-12-22T12:13:11.1852691Z     C:\Users\runneradmin\.cargo\git
+2026-12-22T12:13:11.1853096Z     D:\a\sVIg\sVIg\target
+2026-12-22T12:13:11.1853468Z     D:\a\sVIg\sVIg\launcher\launcher\target
+2026-12-22T12:13:11.1853814Z Restore Key:
+2026-12-22T12:13:11.1854193Z     v0-rust-svig-x86-64-v3-release-windows-Windows_NT-x64-58e0478a
+2026-12-22T12:13:11.1854665Z Cache Key:
+2026-12-22T12:13:11.1855157Z     v0-rust-svig-x86-64-v3-release-windows-Windows_NT-x64-58e0478a-fbb0ba4b
+2026-12-22T12:13:11.1855654Z .. Prefix:
+2026-12-22T12:13:11.1855985Z   - v0-rust-svig-x86-64-v3-release-windows-Windows_NT-x64
+2026-12-22T12:13:11.1856436Z .. Environment considered:
+2026-12-22T12:13:11.1856741Z   - Rust Versions:
+2026-12-22T12:13:11.1857175Z     - 1.100.1 x86_64-pc-windows-msvc 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+2026-12-22T12:13:11.1857823Z     - 1.98.1 x86_64-pc-windows-msvc 48a229ceaefd4985c50990b14116b6d856af0985
+2026-12-22T12:13:11.1858327Z   - CARGO_HOME
+2026-12-22T12:13:11.1858601Z   - CARGO_INCREMENTAL
+2026-12-22T12:13:11.1858898Z   - CARGO_TERM_COLOR
+2026-12-22T12:13:11.1859178Z   - RUSTFLAGS
+2026-12-22T12:13:11.1859845Z .. Lockfiles considered:
+2026-12-22T12:13:11.1860184Z   - D:\a\sVIg\sVIg\.cargo\config.toml
+2026-12-22T12:13:11.1860581Z   - D:\a\sVIg\sVIg\apps\larp\Cargo.toml
+2026-12-22T12:13:11.1860956Z   - D:\a\sVIg\sVIg\Cargo.lock
+2026-12-22T12:13:11.1861654Z   - D:\a\sVIg\sVIg\crates\larp-core\Cargo.toml
+2026-12-22T12:13:11.1862083Z   - D:\a\sVIg\sVIg\crates\larp-deflate\Cargo.toml
+2026-12-22T12:13:11.1862526Z   - D:\a\sVIg\sVIg\crates\larp-formats\Cargo.toml
+2026-12-22T12:13:11.1862983Z   - D:\a\sVIg\sVIg\crates\larp-game\Cargo.toml
+2026-12-22T12:13:11.1863418Z   - D:\a\sVIg\sVIg\crates\larp-gpu\Cargo.toml
+2026-12-22T12:13:11.1863834Z   - D:\a\sVIg\sVIg\crates\larp-hle\Cargo.toml
+2026-12-22T12:13:11.1864238Z   - D:\a\sVIg\sVIg\crates\larp-ingame-ui\Cargo.toml
+2026-12-22T12:13:11.1864711Z   - D:\a\sVIg\sVIg\crates\larp-loader\Cargo.toml
+2026-12-22T12:13:11.1865078Z   - D:\a\sVIg\sVIg\crates\larp-pe\Cargo.toml
+2026-12-22T12:13:11.1865703Z   - D:\a\sVIg\sVIg\crates\larp-pipeline\Cargo.toml
+2026-12-22T12:13:11.1866108Z   - D:\a\sVIg\sVIg\crates\larp-recomp\Cargo.toml
+2026-12-22T12:13:11.1866542Z   - D:\a\sVIg\sVIg\crates\larp-settings-core\Cargo.toml
+2026-12-22T12:13:11.1866978Z   - D:\a\sVIg\sVIg\crates\larp-shader\Cargo.toml
+2026-12-22T12:13:11.1867399Z   - D:\a\sVIg\sVIg\crates\larp-tracy\Cargo.toml
+2026-12-22T12:13:11.1867818Z   - D:\a\sVIg\sVIg\crates\larp-ui-d3d12\Cargo.toml
+2026-12-22T12:13:11.1868207Z   - D:\a\sVIg\sVIg\crates\larp-ui\Cargo.toml
+2026-12-22T12:13:11.1868600Z   - D:\a\sVIg\sVIg\crates\larp-weather\Cargo.toml
+2026-12-22T12:13:11.1869022Z   - D:\a\sVIg\sVIg\launcher\.cargo\config.toml
+2026-12-22T12:13:11.1869476Z   - D:\a\sVIg\sVIg\launcher\apps\larp-launcher\Cargo.toml
+2026-12-22T12:13:11.1869903Z   - D:\a\sVIg\sVIg\launcher\Cargo.lock
+2026-12-22T12:13:11.1870301Z   - D:\a\sVIg\sVIg\launcher\crates\larp-settings-core\Cargo.toml
+2026-12-22T12:13:11.1870766Z   - D:\a\sVIg\sVIg\launcher\crates\larp-settings\Cargo.toml
+2026-12-22T12:13:11.1871260Z   - D:\a\sVIg\sVIg\launcher\crates\larp-ui-d3d12\Cargo.toml
+2026-12-22T12:13:11.1871743Z   - D:\a\sVIg\sVIg\launcher\crates\larp-ui\Cargo.toml
+2026-12-22T12:13:11.1872163Z   - D:\a\sVIg\sVIg\rust-toolchain.toml
+2026-12-22T12:13:11.1872783Z ##[endgroup]
+2026-12-22T12:13:11.1875729Z 
+2026-12-22T12:13:12.0469338Z ... Cleaning D:\a\sVIg\sVIg\target ...
+2026-12-22T12:13:16.3360770Z ... Cleaning D:\a\sVIg\sVIg\launcher\launcher\target ...
+2026-12-22T12:13:16.3364194Z ... Cleaning cargo registry (cache-all-crates: false) ...
+2026-12-22T12:13:19.2781420Z ... Cleaning cargo/bin ...
+2026-12-22T12:13:19.2872312Z ... Cleaning cargo git cache ...
+2026-12-22T12:13:19.2879302Z ... Saving cache ...
+2026-12-22T12:13:19.3611700Z [command]"C:\Program Files\Git\usr\bin\tar.exe" --posix -cf cache.tzst --exclude cache.tzst -P -C D:/a/sVIg/sVIg --files-from manifest.txt --force-local --use-compress-program "zstd -T0"
+2026-12-22T12:13:28.6560486Z Sent 0 of 174705763 (0.0%), 0.0 MBs/sec
+2026-12-22T12:13:29.6558883Z Sent 0 of 174705763 (0.0%), 0.0 MBs/sec
+2026-12-22T12:13:30.6564022Z Sent 40488035 of 174705763 (23.2%), 12.9 MBs/sec
+2026-12-22T12:13:31.4786422Z Sent 174705763 of 174705763 (100.0%), 43.6 MBs/sec

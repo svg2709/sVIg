@@ -1,6 +1,6 @@
 import { ConfigDoc, QuickModeId, ScenarioId } from './types';
 
-export const SVIG_VERSION = '0.8.2-svig.dev';
+export const SVIG_VERSION = '0.8.3-svig.dev';
 export const FASTFETCH_IMAGE_PATH = '/assets/aistudio/_88843852-C735-42E7-8EE0-7BC2E7B7695C__2eecd532.png';
 
 export const SYSTEM_SPEC = {

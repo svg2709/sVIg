@@ -1,0 +1,420 @@
+﻿2026-12-22T12:05:14.1197831Z ##[group]Run $kits = "C:\Program Files (x86)\Windows Kits\10\bin"
+2026-12-22T12:05:14.1198658Z [36;1m$kits = "C:\Program Files (x86)\Windows Kits\10\bin"[0m
+2026-12-22T12:05:14.1199083Z [36;1mif (Test-Path $kits) {[0m
+2026-12-22T12:05:14.1199597Z [36;1m  $dxc = Get-ChildItem -Path $kits -Recurse -Filter dxc.exe -ErrorAction SilentlyContinue |[0m
+2026-12-22T12:05:14.1200278Z [36;1m    Where-Object { $_.FullName -match '\\x64\\dxc\.exe$' } |[0m
+2026-12-22T12:05:14.1200701Z [36;1m    Sort-Object FullName |[0m
+2026-12-22T12:05:14.1201058Z [36;1m    Select-Object -Last 1[0m
+2026-12-22T12:05:14.1201396Z [36;1m  if ($dxc) {[0m
+2026-12-22T12:05:14.1201726Z [36;1m    Write-Host "Using DXC: $($dxc.FullName)"[0m
+2026-12-22T12:05:14.1202230Z [36;1m    "DXC=$($dxc.FullName)" | Out-File -FilePath $env:GITHUB_ENV -Append[0m
+2026-12-22T12:05:14.1202696Z [36;1m  }[0m
+2026-12-22T12:05:14.1202968Z [36;1m}[0m
+2026-12-22T12:05:14.1203288Z [36;1mcargo build --release -p larp[0m
+2026-12-22T12:05:14.1274228Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-22T12:05:14.1274654Z env:
+2026-12-22T12:05:14.1275001Z   CARGO_TERM_COLOR: always
+2026-12-22T12:05:14.1275797Z   LARP_DXC_JOBS: 4
+2026-12-22T12:05:14.1276103Z   RUSTFLAGS: -C target-cpu=x86-64-v3
+2026-12-22T12:05:14.1276531Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-22T12:05:14.1276881Z   CARGO_INCREMENTAL: 0
+2026-12-22T12:05:14.1277185Z   CACHE_ON_FAILURE: false
+2026-12-22T12:05:14.1277484Z ##[endgroup]
+2026-12-22T12:05:14.9476201Z Using DXC: C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\x64\dxc.exe
+2026-12-22T12:05:15.0709779Z [1m[92m    Updating[0m crates.io index
+2026-12-22T12:05:15.4089040Z [1m[92m Downloading[0m crates ...
+2026-12-22T12:05:15.5221686Z [1m[92m  Downloaded[0m anstyle v1.0.14
+2026-12-22T12:05:15.5340667Z [1m[92m  Downloaded[0m anstream v1.0.0
+2026-12-22T12:05:15.5472953Z [1m[92m  Downloaded[0m anstyle-wincon v3.0.11
+2026-12-22T12:05:15.5565032Z [1m[92m  Downloaded[0m anyhow v1.0.104
+2026-12-22T12:05:15.5853653Z [1m[92m  Downloaded[0m mimalloc v0.1.52
+2026-12-22T12:05:15.5934222Z [1m[92m  Downloaded[0m matchers v0.2.0
+2026-12-22T12:05:15.6011291Z [1m[92m  Downloaded[0m clap_lex v1.1.2
+2026-12-22T12:05:15.6081788Z [1m[92m  Downloaded[0m same-file v1.0.6
+2026-12-22T12:05:15.6190362Z [1m[92m  Downloaded[0m thread_local v1.1.10
+2026-12-22T12:05:15.6271660Z [1m[92m  Downloaded[0m lazy_static v1.5.1
+2026-12-22T12:05:15.6696773Z [1m[92m  Downloaded[0m once_cell_polyfill v1.70.2
+2026-12-22T12:05:15.6798343Z [1m[92m  Downloaded[0m heck v0.5.0
+2026-12-22T12:05:15.6936838Z [1m[92m  Downloaded[0m is_terminal_polyfill v1.70.2
+2026-12-22T12:05:15.7017494Z [1m[92m  Downloaded[0m strsim v0.11.1
+2026-12-22T12:05:15.7112272Z [1m[92m  Downloaded[0m winapi-util v0.1.11
+2026-12-22T12:05:15.7212886Z [1m[92m  Downloaded[0m utf8parse v0.2.2
+2026-12-22T12:05:15.7283054Z [1m[92m  Downloaded[0m anstyle-query v1.1.5
+2026-12-22T12:05:15.7351158Z [1m[92m  Downloaded[0m cpufeatures v0.3.1
+2026-12-22T12:05:15.7432630Z [1m[92m  Downloaded[0m colorchoice v1.0.5
+2026-12-22T12:05:15.7496059Z [1m[92m  Downloaded[0m thiserror v2.0.21
+2026-12-22T12:05:15.8015427Z [1m[92m  Downloaded[0m constant_time_eq v0.4.2
+2026-12-22T12:05:15.8178233Z [1m[92m  Downloaded[0m walkdir v2.5.1
+2026-12-22T12:05:15.8282792Z [1m[92m  Downloaded[0m thiserror-impl v2.0.21
+2026-12-22T12:05:15.8404440Z [1m[92m  Downloaded[0m pin-project-lite v0.2.18
+2026-12-22T12:05:15.8914310Z [1m[92m  Downloaded[0m nu-ansi-term v0.50.3
+2026-12-22T12:05:15.9097515Z [1m[92m  Downloaded[0m anstyle-parse v1.0.0
+2026-12-22T12:05:15.9190698Z [1m[92m  Downloaded[0m find-msvc-tools v0.1.15
+2026-12-22T12:05:15.9331392Z [1m[92m  Downloaded[0m arrayvec v0.7.8
+2026-12-22T12:05:15.9461606Z [1m[92m  Downloaded[0m shlex v2.0.1
+2026-12-22T12:05:15.9541196Z [1m[92m  Downloaded[0m smallvec v1.16.6
+2026-12-22T12:05:15.9612121Z [1m[92m  Downloaded[0m tracing-attributes v0.1.31
+2026-12-22T12:05:15.9794899Z [1m[92m  Downloaded[0m tracing-log v0.2.0
+2026-12-22T12:05:15.9873963Z [1m[92m  Downloaded[0m clap_derive v4.6.9
+2026-12-22T12:05:16.0005304Z [1m[92m  Downloaded[0m clap v4.6.9
+2026-12-22T12:05:16.0771773Z [1m[92m  Downloaded[0m sharded-slab v0.1.7
+2026-12-22T12:05:16.0990796Z [1m[92m  Downloaded[0m log v0.4.35
+2026-12-22T12:05:16.1136426Z [1m[92m  Downloaded[0m tracing-core v0.1.36
+2026-12-22T12:05:16.1310684Z [1m[92m  Downloaded[0m memchr v2.8.3
+2026-12-22T12:05:16.1617388Z [1m[92m  Downloaded[0m cc v1.11.3
+2026-12-22T12:05:16.1853904Z [1m[92m  Downloaded[0m clap_builder v4.6.7
+2026-12-22T12:05:16.2260711Z [1m[92m  Downloaded[0m blake3 v1.8.7
+2026-12-22T12:05:16.2733271Z [1m[92m  Downloaded[0m tracing-subscriber v0.3.23
+2026-12-22T12:05:16.6993223Z [1m[92m  Downloaded[0m zlib-rs v0.6.8
+2026-12-22T12:05:16.7334879Z [1m[92m  Downloaded[0m tracing v0.1.44
+2026-12-22T12:05:16.7900793Z [1m[92m  Downloaded[0m libmimalloc-sys v0.1.49
+2026-12-22T12:05:16.8840560Z [1m[92m  Downloaded[0m opus-pure v0.2.4
+2026-12-22T12:05:16.9932709Z [1m[92m  Downloaded[0m object v0.41.0
+2026-12-22T12:05:17.0759407Z [1m[92m  Downloaded[0m iced-x86 v1.22.0
+2026-12-22T12:05:17.3785012Z [1m[92m   Compiling[0m unicode-ident v1.0.27
+2026-12-22T12:05:17.3786142Z [1m[92m   Compiling[0m proc-macro2 v1.0.107
+2026-12-22T12:05:17.3787066Z [1m[92m   Compiling[0m quote v1.0.47
+2026-12-22T12:05:17.3795713Z [1m[92m   Compiling[0m windows-link v0.2.1
+2026-12-22T12:05:17.4392637Z [1m[92m   Compiling[0m find-msvc-tools v0.1.15
+2026-12-22T12:05:17.4844010Z [1m[92m   Compiling[0m shlex v2.0.1
+2026-12-22T12:05:17.6928538Z [1m[92m   Compiling[0m windows-sys v0.61.2
+2026-12-22T12:05:17.7016702Z [1m[92m   Compiling[0m thiserror v2.0.21
+2026-12-22T12:05:18.1015356Z [1m[92m   Compiling[0m cc v1.11.3
+2026-12-22T12:05:18.7988821Z [1m[92m   Compiling[0m once_cell v1.21.4
+2026-12-22T12:05:18.9828654Z [1m[92m   Compiling[0m syn v2.0.119
+2026-12-22T12:05:19.0824556Z [1m[92m   Compiling[0m syn v3.0.10
+2026-12-22T12:05:20.4832329Z [1m[92m   Compiling[0m blake3 v1.8.7
+2026-12-22T12:05:20.9168581Z [1m[92m   Compiling[0m cfg-if v1.0.5
+2026-12-22T12:05:20.9672756Z [1m[92m   Compiling[0m tracing-core v0.1.36
+2026-12-22T12:05:22.0966381Z [1m[92m   Compiling[0m regex-syntax v0.8.12
+2026-12-22T12:05:24.3501519Z [1m[92m   Compiling[0m thiserror-impl v2.0.21
+2026-12-22T12:05:25.5398323Z [1m[92m   Compiling[0m lazy_static v1.5.1
+2026-12-22T12:05:25.6154120Z [1m[92m   Compiling[0m tracing-attributes v0.1.31
+2026-12-22T12:05:26.1935538Z [1m[92m   Compiling[0m regex-automata v0.4.19
+2026-12-22T12:05:27.3936534Z [1m[92m   Compiling[0m anyhow v1.0.104
+2026-12-22T12:05:27.7246820Z [1m[92m   Compiling[0m libm v0.2.16
+2026-12-22T12:05:28.0952608Z [1m[92m   Compiling[0m log v0.4.35
+2026-12-22T12:05:28.1323924Z [1m[92m   Compiling[0m pin-project-lite v0.2.18
+2026-12-22T12:05:28.2048056Z [1m[92m   Compiling[0m tracing v0.1.44
+2026-12-22T12:05:28.3364056Z [1m[92m   Compiling[0m tracing-log v0.2.0
+2026-12-22T12:05:28.7377766Z [1m[92m   Compiling[0m sharded-slab v0.1.7
+2026-12-22T12:05:28.7458652Z [1m[92m   Compiling[0m windows-interface v0.59.3
+2026-12-22T12:05:29.5207519Z [1m[92m   Compiling[0m matchers v0.2.0
+2026-12-22T12:05:29.6853763Z [1m[92m   Compiling[0m windows-implement v0.60.2
+2026-12-22T12:05:29.6999050Z [1m[92m   Compiling[0m thread_local v1.1.10
+2026-12-22T12:05:30.4475389Z [1m[92m   Compiling[0m windows-result v0.4.1
+2026-12-22T12:05:30.8125945Z [1m[92m   Compiling[0m windows-strings v0.5.1
+2026-12-22T12:05:31.3776721Z [1m[92m   Compiling[0m smallvec v1.16.6
+2026-12-22T12:05:31.6492251Z [1m[92m   Compiling[0m arrayvec v0.7.8
+2026-12-22T12:05:31.8075086Z [1m[92m   Compiling[0m cpufeatures v0.3.1
+2026-12-22T12:05:31.8607120Z [1m[92m   Compiling[0m constant_time_eq v0.4.2
+2026-12-22T12:05:31.9155681Z [1m[92m   Compiling[0m nu-ansi-term v0.50.3
+2026-12-22T12:05:32.0276407Z [1m[92m   Compiling[0m larp-core v0.1.0 (D:\a\sVIg\sVIg\crates\larp-core)
+2026-12-22T12:05:32.5315253Z [1m[92m   Compiling[0m tracing-subscriber v0.3.23
+2026-12-22T12:05:33.5700382Z [1m[92m   Compiling[0m windows-core v0.62.2
+2026-12-22T12:05:35.0629322Z [1m[92m   Compiling[0m larp-tracy v0.1.0 (D:\a\sVIg\sVIg\crates\larp-tracy)
+2026-12-22T12:05:35.1318818Z [1m[92m   Compiling[0m allocator-api2 v0.2.22
+2026-12-22T12:05:35.6518023Z [1m[92m   Compiling[0m foldhash v0.1.5
+2026-12-22T12:05:35.8586092Z [1m[92m   Compiling[0m equivalent v1.0.3
+2026-12-22T12:05:35.9201348Z [1m[92m   Compiling[0m core_maths v0.1.1
+2026-12-22T12:05:36.0095298Z [1m[92m   Compiling[0m memchr v2.8.3
+2026-12-22T12:05:36.6105709Z [1m[92m   Compiling[0m ttf-parser v0.25.1
+2026-12-22T12:05:37.3736820Z [1m[92m   Compiling[0m object v0.41.0
+2026-12-22T12:05:38.3651018Z [1m[92m   Compiling[0m hashbrown v0.15.5
+2026-12-22T12:05:39.3187151Z [1m[92m   Compiling[0m bytemuck_derive v1.12.1
+2026-12-22T12:05:40.7243347Z [1m[92m   Compiling[0m windows-threading v0.2.1
+2026-12-22T12:05:40.9762349Z [1m[92m   Compiling[0m bytemuck v1.25.2
+2026-12-22T12:05:41.1220728Z [1m[92m   Compiling[0m windows-future v0.3.2
+2026-12-22T12:05:41.2302898Z [1m[92m   Compiling[0m larp-pe v0.1.0 (D:\a\sVIg\sVIg\crates\larp-pe)
+2026-12-22T12:05:41.7598019Z [1m[92m   Compiling[0m fontdue v0.9.5
+2026-12-22T12:05:42.1189162Z [1m[92m   Compiling[0m windows-collections v0.3.2
+2026-12-22T12:05:42.4894996Z [1m[92m   Compiling[0m windows-numerics v0.3.1
+2026-12-22T12:05:42.7095557Z [1m[92m   Compiling[0m iced-x86 v1.22.0
+2026-12-22T12:05:42.8187334Z [1m[92m   Compiling[0m zlib-rs v0.6.8
+2026-12-22T12:05:42.8987122Z [1m[92m   Compiling[0m windows v0.62.2
+2026-12-22T12:05:44.8552077Z [1m[92m   Compiling[0m larp-ui v0.1.0 (D:\a\sVIg\sVIg\crates\larp-ui)
+2026-12-22T12:05:47.4497068Z [1m[92m   Compiling[0m larp-loader v0.1.0 (D:\a\sVIg\sVIg\crates\larp-loader)
+2026-12-22T12:05:48.6652109Z [1m[92m   Compiling[0m larp-shader v0.1.0 (D:\a\sVIg\sVIg\crates\larp-shader)
+2026-12-22T12:05:49.1591858Z [1m[92m   Compiling[0m larp-deflate v0.1.0 (D:\a\sVIg\sVIg\crates\larp-deflate)
+2026-12-22T12:05:49.4861285Z [1m[92m   Compiling[0m utf8parse v0.2.2
+2026-12-22T12:05:49.4948198Z [1m[92m   Compiling[0m anstyle v1.0.14
+2026-12-22T12:05:49.5704662Z [1m[92m   Compiling[0m once_cell_polyfill v1.70.2
+2026-12-22T12:05:49.6570496Z [1m[92m   Compiling[0m anstyle-parse v1.0.0
+2026-12-22T12:05:49.7684366Z [1m[92m   Compiling[0m anstyle-wincon v3.0.11
+2026-12-22T12:05:52.5299193Z [1m[92m   Compiling[0m anstyle-query v1.1.5
+2026-12-22T12:05:52.7240252Z [1m[92m   Compiling[0m larp-gpu v0.1.0 (D:\a\sVIg\sVIg\crates\larp-gpu)
+2026-12-22T12:05:53.0086821Z [1m[92m   Compiling[0m libmimalloc-sys v0.1.49
+2026-12-22T12:05:53.3418738Z [1m[92m   Compiling[0m larp-formats v0.1.0 (D:\a\sVIg\sVIg\crates\larp-formats)
+2026-12-22T12:05:56.5675166Z [1m[92m   Compiling[0m larp-settings-core v0.1.0 (D:\a\sVIg\sVIg\crates\larp-settings-core)
+2026-12-22T12:06:01.7193015Z [1m[92m   Compiling[0m colorchoice v1.0.5
+2026-12-22T12:06:01.8079910Z [1m[92m   Compiling[0m is_terminal_polyfill v1.70.2
+2026-12-22T12:06:01.8754383Z [1m[92m   Compiling[0m anstream v1.0.0
+2026-12-22T12:06:01.9793697Z [1m[92m   Compiling[0m larp-ingame-ui v0.1.0 (D:\a\sVIg\sVIg\crates\larp-ingame-ui)
+2026-12-22T12:06:06.0200720Z [1m[92m   Compiling[0m larp-pipeline v0.1.0 (D:\a\sVIg\sVIg\crates\larp-pipeline)
+2026-12-22T12:06:14.2909647Z [1m[92m   Compiling[0m larp-ui-d3d12 v0.1.0 (D:\a\sVIg\sVIg\crates\larp-ui-d3d12)
+2026-12-22T12:06:14.4453799Z [1m[92m   Compiling[0m winapi-util v0.1.11
+2026-12-22T12:06:14.7858568Z [1m[92m   Compiling[0m larp-weather v0.1.0 (D:\a\sVIg\sVIg\crates\larp-weather)
+2026-12-22T12:06:14.8616939Z [1m[92m   Compiling[0m larp-hle v0.1.0 (D:\a\sVIg\sVIg\crates\larp-hle)
+2026-12-22T12:06:15.0469572Z [1m[92m   Compiling[0m strsim v0.11.1
+2026-12-22T12:06:15.6120874Z [1m[92m   Compiling[0m heck v0.5.0
+2026-12-22T12:06:15.8933984Z [1m[92m   Compiling[0m clap_lex v1.1.2
+2026-12-22T12:06:15.9610649Z [1m[92m   Compiling[0m clap_derive v4.6.9
+2026-12-22T12:06:16.2789995Z [1m[92m   Compiling[0m clap_builder v4.6.7
+2026-12-22T12:06:18.4492342Z [1m[92m   Compiling[0m same-file v1.0.6
+2026-12-22T12:06:18.6504247Z [1m[92m   Compiling[0m larp-game v0.1.0 (D:\a\sVIg\sVIg\crates\larp-game)
+2026-12-22T12:06:26.2607899Z [1m[92m   Compiling[0m opus-pure v0.2.4
+2026-12-22T12:06:27.5423883Z [1m[92m   Compiling[0m larp v0.1.0 (D:\a\sVIg\sVIg\apps\larp)
+2026-12-22T12:06:27.7986201Z [1m[92m   Compiling[0m clap v4.6.9
+2026-12-22T12:06:27.8734745Z [1m[92m   Compiling[0m mimalloc v0.1.52
+2026-12-22T12:06:27.9387163Z [1m[92m   Compiling[0m walkdir v2.5.1
+2026-12-22T12:06:28.9228922Z [1m[92m   Compiling[0m larp-recomp v0.1.0 (D:\a\sVIg\sVIg\crates\larp-recomp)
+2026-12-22T12:07:28.1550168Z [1m[93mwarning[0m[1m[97m: function `record` is never used[0m
+2026-12-22T12:07:28.1552337Z   [1m[96m--> [0mcrates\larp-gpu\src\rrraw\distance.rs:27:15
+2026-12-22T12:07:28.1553814Z    [1m[96m|[0m
+2026-12-22T12:07:28.1555863Z [1m[96m27[0m [1m[96m|[0m pub(crate) fn record(
+2026-12-22T12:07:28.1556941Z    [1m[96m|[0m               [1m[93m^^^^^^[0m
+2026-12-22T12:07:28.1559128Z    [1m[96m|[0m
+2026-12-22T12:07:28.1560612Z    [1m[96m= [0m[1m[97mnote[0m: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+2026-12-22T12:07:28.1562214Z 
+2026-12-22T12:07:28.1562963Z [1m[93mwarning[0m[1m[97m: fields `reflector` and `motion` are never read[0m
+2026-12-22T12:07:28.1566170Z   [1m[96m--> [0mcrates\larp-gpu\src\rrraw\guides\mod.rs:51:9
+2026-12-22T12:07:28.1567305Z    [1m[96m|[0m
+2026-12-22T12:07:28.1568296Z [1m[96m50[0m [1m[96m|[0m pub(crate) struct ChainOutput<'a> {
+2026-12-22T12:07:28.1570467Z    [1m[96m|[0m                   [1m[96m-----------[0m [1m[96mfields in this struct[0m
+2026-12-22T12:07:28.1581369Z [1m[96m51[0m [1m[96m|[0m     pub reflector: Option<ID3D12Resource>,
+2026-12-22T12:07:28.1582519Z    [1m[96m|[0m         [1m[93m^^^^^^^^^[0m
+2026-12-22T12:07:28.1591763Z [1m[96m52[0m [1m[96m|[0m     pub motion: Option<specular_motion::Bindings<'a>>,
+2026-12-22T12:07:28.1593853Z    [1m[96m|[0m         [1m[93m^^^^^^[0m
+2026-12-22T12:07:28.1613511Z 
+2026-12-22T12:07:28.1617971Z [1m[93mwarning[0m[1m[97m: function `record` is never used[0m
+2026-12-22T12:07:28.1619144Z   [1m[96m--> [0mcrates\larp-gpu\src\rrraw\guides\glass.rs:62:15
+2026-12-22T12:07:28.1619944Z    [1m[96m|[0m
+2026-12-22T12:07:28.1620693Z [1m[96m62[0m [1m[96m|[0m pub(crate) fn record(
+2026-12-22T12:07:28.1621427Z    [1m[96m|[0m               [1m[93m^^^^^^[0m
+2026-12-22T12:07:28.1621923Z 
+2026-12-22T12:07:28.1622482Z [1m[93mwarning[0m[1m[97m: variant `Null` is never constructed[0m
+2026-12-22T12:07:28.1623451Z   [1m[96m--> [0mcrates\larp-gpu\src\rrraw\guides\specular_motion.rs:29:5
+2026-12-22T12:07:28.1624284Z    [1m[96m|[0m
+2026-12-22T12:07:28.1624968Z [1m[96m26[0m [1m[96m|[0m pub(crate) enum HitBinding {
+2026-12-22T12:07:28.1625906Z    [1m[96m|[0m                 [1m[96m----------[0m [1m[96mvariant in this enum[0m
+2026-12-22T12:07:28.1626705Z [1m[96m...[0m
+2026-12-22T12:07:28.1627268Z [1m[96m29[0m [1m[96m|[0m     Null,
+2026-12-22T12:07:28.1627924Z    [1m[96m|[0m     [1m[93m^^^^[0m
+2026-12-22T12:07:28.1628645Z    [1m[96m|[0m
+2026-12-22T12:07:28.1629729Z    [1m[96m= [0m[1m[97mnote[0m: `HitBinding` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+2026-12-22T12:07:28.1632335Z 
+2026-12-22T12:07:28.1633020Z [1m[93mwarning[0m[1m[97m: field `hit_binding` is never read[0m
+2026-12-22T12:07:28.1634019Z   [1m[96m--> [0mcrates\larp-gpu\src\rrraw\guides\specular_motion.rs:44:9
+2026-12-22T12:07:28.1634868Z    [1m[96m|[0m
+2026-12-22T12:07:28.1635971Z [1m[96m40[0m [1m[96m|[0m pub(crate) struct Params<'a> {
+2026-12-22T12:07:28.1636859Z    [1m[96m|[0m                   [1m[96m------[0m [1m[96mfield in this struct[0m
+2026-12-22T12:07:28.1637649Z [1m[96m...[0m
+2026-12-22T12:07:28.1638386Z [1m[96m44[0m [1m[96m|[0m     pub hit_binding: HitBinding,
+2026-12-22T12:07:28.1639150Z    [1m[96m|[0m         [1m[93m^^^^^^^^^^^[0m
+2026-12-22T12:07:28.1639617Z 
+2026-12-22T12:07:28.1640213Z [1m[93mwarning[0m[1m[97m: fields `motion` and `hit_distance` are never read[0m
+2026-12-22T12:07:28.1641221Z   [1m[96m--> [0mcrates\larp-gpu\src\rrraw\guides\specular_motion.rs:48:9
+2026-12-22T12:07:28.1642047Z    [1m[96m|[0m
+2026-12-22T12:07:28.1642727Z [1m[96m47[0m [1m[96m|[0m pub(crate) struct Bindings<'a> {
+2026-12-22T12:07:28.1643631Z    [1m[96m|[0m                   [1m[96m--------[0m [1m[96mfields in this struct[0m
+2026-12-22T12:07:28.1644588Z [1m[96m48[0m [1m[96m|[0m     pub motion: ID3D12Resource,
+2026-12-22T12:07:28.1645334Z    [1m[96m|[0m         [1m[93m^^^^^^[0m
+2026-12-22T12:07:28.1646171Z [1m[96m49[0m [1m[96m|[0m     pub hit_distance: Option<&'a ID3D12Resource>,
+2026-12-22T12:07:28.1646993Z    [1m[96m|[0m         [1m[93m^^^^^^^^^^^^[0m
+2026-12-22T12:07:28.1647465Z 
+2026-12-22T12:07:28.1647964Z [1m[93mwarning[0m[1m[97m: function `prepare` is never used[0m
+2026-12-22T12:07:28.1648987Z   [1m[96m--> [0mcrates\larp-gpu\src\rrraw\guides\specular_motion.rs:52:15
+2026-12-22T12:07:28.1649755Z    [1m[96m|[0m
+2026-12-22T12:07:28.1650513Z [1m[96m52[0m [1m[96m|[0m pub(crate) fn prepare() -> Result<(), &'static str> {
+2026-12-22T12:07:28.1651342Z    [1m[96m|[0m               [1m[93m^^^^^^^[0m
+2026-12-22T12:07:28.1652298Z 
+2026-12-22T12:07:28.1652862Z [1m[93mwarning[0m[1m[97m: function `record` is never used[0m
+2026-12-22T12:07:28.1655131Z   [1m[96m--> [0mcrates\larp-gpu\src\rrraw\guides\specular_motion.rs:65:15
+2026-12-22T12:07:28.1655970Z    [1m[96m|[0m
+2026-12-22T12:07:28.1656773Z [1m[96m65[0m [1m[96m|[0m pub(crate) fn record<'a>(
+2026-12-22T12:07:28.1657590Z    [1m[96m|[0m               [1m[93m^^^^^^[0m
+2026-12-22T12:07:28.1657991Z 
+2026-12-22T12:07:28.1659962Z [1m[93mwarning[0m[1m[97m: associated items `of_copy` and `kind` are never used[0m
+2026-12-22T12:07:28.1660972Z    [1m[96m--> [0mcrates\larp-gpu\src\rrraw\guides\surfaces.rs:123:19
+2026-12-22T12:07:28.1661709Z     [1m[96m|[0m
+2026-12-22T12:07:28.1662375Z [1m[96m 95[0m [1m[96m|[0m impl TitleView {
+2026-12-22T12:07:28.1663294Z     [1m[96m|[0m [1m[96m--------------[0m [1m[96massociated items in this implementation[0m
+2026-12-22T12:07:28.1664218Z [1m[96m...[0m
+2026-12-22T12:07:28.1665057Z [1m[96m123[0m [1m[96m|[0m     pub(crate) fn of_copy(copy: Arc<HostTexture>, kind: Kind) -> Self {
+2026-12-22T12:07:28.1695271Z     [1m[96m|[0m                   [1m[93m^^^^^^^[0m
+2026-12-22T12:07:28.1696298Z [1m[96m...[0m
+2026-12-22T12:07:28.1698498Z [1m[96m137[0m [1m[96m|[0m     pub(crate) fn kind(&self) -> Kind {
+2026-12-22T12:07:28.1699315Z     [1m[96m|[0m                   [1m[93m^^^^[0m
+2026-12-22T12:07:28.1699807Z 
+2026-12-22T12:07:28.1700320Z [1m[93mwarning[0m[1m[97m: method `transitions` is never used[0m
+2026-12-22T12:07:28.1701194Z    [1m[96m--> [0mcrates\larp-gpu\src\rrraw\guides\surfaces.rs:368:19
+2026-12-22T12:07:28.1701947Z     [1m[96m|[0m
+2026-12-22T12:07:28.1702556Z [1m[96m367[0m [1m[96m|[0m impl Access<'_> {
+2026-12-22T12:07:28.1703392Z     [1m[96m|[0m [1m[96m---------------[0m [1m[96mmethod in this implementation[0m
+2026-12-22T12:07:28.1704343Z [1m[96m368[0m [1m[96m|[0m     pub(crate) fn transitions(&self) -> usize {
+2026-12-22T12:07:28.1705544Z     [1m[96m|[0m                   [1m[93m^^^^^^^^^^^[0m
+2026-12-22T12:07:28.1706062Z 
+2026-12-22T12:07:28.1706552Z [1m[93mwarning[0m[1m[97m: function `access` is never used[0m
+2026-12-22T12:07:28.1707529Z    [1m[96m--> [0mcrates\larp-gpu\src\rrraw\guides\surfaces.rs:411:15
+2026-12-22T12:07:28.1710217Z     [1m[96m|[0m
+2026-12-22T12:07:28.1710955Z [1m[96m411[0m [1m[96m|[0m pub(crate) fn access<'a>(
+2026-12-22T12:07:28.1711661Z     [1m[96m|[0m               [1m[93m^^^^^^[0m
+2026-12-22T12:07:28.1712186Z 
+2026-12-22T12:07:28.1713051Z [1m[93mwarning[0m[1m[97m: field `access` is never read[0m
+2026-12-22T12:07:28.1713944Z    [1m[96m--> [0mcrates\larp-gpu\src\rrraw\guides\surfaces.rs:898:5
+2026-12-22T12:07:28.1714682Z     [1m[96m|[0m
+2026-12-22T12:07:28.1715325Z [1m[96m895[0m [1m[96m|[0m pub(crate) struct Layers<'a> {
+2026-12-22T12:07:28.1716428Z     [1m[96m|[0m                   [1m[96m------[0m [1m[96mfield in this struct[0m
+2026-12-22T12:07:28.2710438Z [1m[96m...[0m
+2026-12-22T12:07:28.2749019Z [1m[96m898[0m [1m[96m|[0m     access: Access<'a>,
+2026-12-22T12:07:28.2749733Z     [1m[96m|[0m     [1m[93m^^^^^^[0m
+2026-12-22T12:07:28.2750103Z 
+2026-12-22T12:07:28.2750545Z [1m[93mwarning[0m[1m[97m: method `transitions` is never used[0m
+2026-12-22T12:07:28.2751383Z    [1m[96m--> [0mcrates\larp-gpu\src\rrraw\guides\surfaces.rs:910:19
+2026-12-22T12:07:28.2752039Z     [1m[96m|[0m
+2026-12-22T12:07:28.2752549Z [1m[96m901[0m [1m[96m|[0m impl<'a> Layers<'a> {
+2026-12-22T12:07:28.2754238Z     [1m[96m|[0m [1m[96m-------------------[0m [1m[96mmethod in this implementation[0m
+2026-12-22T12:07:28.2757578Z [1m[96m...[0m
+2026-12-22T12:07:28.2758293Z [1m[96m910[0m [1m[96m|[0m     pub(crate) fn transitions(&self) -> usize {
+2026-12-22T12:07:28.2759048Z     [1m[96m|[0m                   [1m[93m^^^^^^^^^^^[0m
+2026-12-22T12:07:28.2759522Z 
+2026-12-22T12:07:28.2759970Z [1m[93mwarning[0m[1m[97m: function `jitter_retained` is never used[0m
+2026-12-22T12:07:28.2761028Z     [1m[96m--> [0mcrates\larp-gpu\src\rrraw\guides\surfaces.rs:1088:15
+2026-12-22T12:07:28.2761611Z      [1m[96m|[0m
+2026-12-22T12:07:28.2762434Z [1m[96m1088[0m [1m[96m|[0m pub(crate) fn jitter_retained(camera: &Camera, render: [u32; 2], title_jitter: [f32; 2]) -> bool {
+2026-12-22T12:07:28.2763540Z      [1m[96m|[0m               [1m[93m^^^^^^^^^^^^^^^[0m
+2026-12-22T12:07:28.2763945Z 
+2026-12-22T12:07:28.2764381Z [1m[93mwarning[0m[1m[97m: function `record` is never used[0m
+2026-12-22T12:07:28.2765135Z   [1m[96m--> [0mcrates\larp-gpu\src\rrraw\guides\water.rs:39:15
+2026-12-22T12:07:28.2766179Z    [1m[96m|[0m
+2026-12-22T12:07:28.2766761Z [1m[96m39[0m [1m[96m|[0m pub(crate) fn record(
+2026-12-22T12:07:28.2767386Z    [1m[96m|[0m               [1m[93m^^^^^^[0m
+2026-12-22T12:07:28.2767742Z 
+2026-12-22T12:07:28.2768196Z [1m[93mwarning[0m[1m[97m: function `gpu_stamp_mismatches` is never used[0m
+2026-12-22T12:07:28.2768976Z    [1m[96m--> [0mcrates\larp-gpu\src\rrraw\hit.rs:422:15
+2026-12-22T12:07:28.2769559Z     [1m[96m|[0m
+2026-12-22T12:07:28.2770187Z [1m[96m422[0m [1m[96m|[0m pub(crate) fn gpu_stamp_mismatches() -> u64 {
+2026-12-22T12:07:28.2771011Z     [1m[96m|[0m               [1m[93m^^^^^^^^^^^^^^^^^^^^[0m
+2026-12-22T12:07:28.2772627Z 
+2026-12-22T12:07:28.2773141Z [1m[93mwarning[0m[1m[97m: function `stamp_mismatches` is never used[0m
+2026-12-22T12:07:28.2773852Z    [1m[96m--> [0mcrates\larp-gpu\src\rrraw\hit.rs:720:15
+2026-12-22T12:07:28.2774374Z     [1m[96m|[0m
+2026-12-22T12:07:28.2774957Z [1m[96m720[0m [1m[96m|[0m pub(crate) fn stamp_mismatches() -> u64 {
+2026-12-22T12:07:28.2777007Z     [1m[96m|[0m               [1m[93m^^^^^^^^^^^^^^^^[0m
+2026-12-22T12:07:28.2801504Z 
+2026-12-22T12:07:28.2802322Z [1m[93mwarning[0m[1m[97m: struct `ColorPass` is never constructed[0m
+2026-12-22T12:07:28.2803244Z   [1m[96m--> [0mcrates\larp-gpu\src\rrraw\layers.rs:49:19
+2026-12-22T12:07:28.2803904Z    [1m[96m|[0m
+2026-12-22T12:07:28.2804537Z [1m[96m49[0m [1m[96m|[0m pub(crate) struct ColorPass<'a> {
+2026-12-22T12:07:28.2807264Z    [1m[96m|[0m                   [1m[93m^^^^^^^^^[0m
+2026-12-22T12:07:28.2808161Z 
+2026-12-22T12:07:28.2808773Z [1m[93mwarning[0m[1m[97m: struct `ColorPlan` is never constructed[0m
+2026-12-22T12:07:28.2809591Z   [1m[96m--> [0mcrates\larp-gpu\src\rrraw\layers.rs:55:19
+2026-12-22T12:07:28.2810228Z    [1m[96m|[0m
+2026-12-22T12:07:28.2810861Z [1m[96m55[0m [1m[96m|[0m pub(crate) struct ColorPlan<'a> {
+2026-12-22T12:07:28.2811633Z    [1m[96m|[0m                   [1m[93m^^^^^^^^^[0m
+2026-12-22T12:07:28.2812091Z 
+2026-12-22T12:07:28.2812771Z [1m[93mwarning[0m[1m[97m: function `plan_color` is never used[0m
+2026-12-22T12:07:28.2813509Z   [1m[96m--> [0mcrates\larp-gpu\src\rrraw\layers.rs:62:15
+2026-12-22T12:07:28.2814153Z    [1m[96m|[0m
+2026-12-22T12:07:28.2814732Z [1m[96m62[0m [1m[96m|[0m pub(crate) fn plan_color<'a>(
+2026-12-22T12:07:28.2815468Z    [1m[96m|[0m               [1m[93m^^^^^^^^^^[0m
+2026-12-22T12:07:28.2815916Z 
+2026-12-22T12:07:28.2816312Z [1m[93mwarning[0m[1m[97m: method `used` is never used[0m
+2026-12-22T12:07:28.2817072Z      [1m[96m--> [0mcrates\larp-gpu\src\host.rs:19785:19
+2026-12-22T12:07:28.2817708Z       [1m[96m|[0m
+2026-12-22T12:07:28.2818253Z [1m[96m17119[0m [1m[96m|[0m impl HostList {
+2026-12-22T12:07:28.2819055Z       [1m[96m|[0m [1m[96m-------------[0m [1m[96mmethod in this implementation[0m
+2026-12-22T12:07:28.2821794Z [1m[96m...[0m
+2026-12-22T12:07:28.2822577Z [1m[96m19785[0m [1m[96m|[0m     pub(crate) fn used(&self, key: usize) -> bool {
+2026-12-22T12:07:28.2823444Z       [1m[96m|[0m                   [1m[93m^^^^[0m
+2026-12-22T12:07:28.2823896Z 
+2026-12-22T12:07:28.2824357Z [1m[93mwarning[0m[1m[97m: constant `CS_CANON_ROOT_OPT` is never used[0m
+2026-12-22T12:07:28.2825178Z   [1m[96m--> [0mcrates\larp-gpu\src\pipeline\cs_canon.rs:27:18
+2026-12-22T12:07:28.2826114Z    [1m[96m|[0m
+2026-12-22T12:07:28.2827395Z [1m[96m27[0m [1m[96m|[0m pub(crate) const CS_CANON_ROOT_OPT: &str = "W11-CS-CANON-ROOT";
+2026-12-22T12:07:28.2828329Z    [1m[96m|[0m                  [1m[93m^^^^^^^^^^^^^^^^^[0m
+2026-12-22T12:07:28.2828776Z 
+2026-12-22T12:07:28.2829203Z [1m[93mwarning[0m[1m[97m: constant `CS_ROOT_STD` is never used[0m
+2026-12-22T12:07:28.2829983Z   [1m[96m--> [0mcrates\larp-gpu\src\pipeline\cs_canon.rs:31:18
+2026-12-22T12:07:28.2830709Z    [1m[96m|[0m
+2026-12-22T12:07:28.2831376Z [1m[96m31[0m [1m[96m|[0m pub(crate) const CS_ROOT_STD: u8 = 1;
+2026-12-22T12:07:28.2832157Z    [1m[96m|[0m                  [1m[93m^^^^^^^^^^^[0m
+2026-12-22T12:07:28.2832641Z 
+2026-12-22T12:07:28.2833123Z [1m[93mwarning[0m[1m[97m: constant `CS_ROOT_RT` is never used[0m
+2026-12-22T12:07:28.2836111Z   [1m[96m--> [0mcrates\larp-gpu\src\pipeline\cs_canon.rs:32:18
+2026-12-22T12:07:28.2836819Z    [1m[96m|[0m
+2026-12-22T12:07:28.2837485Z [1m[96m32[0m [1m[96m|[0m pub(crate) const CS_ROOT_RT: u8 = 2;
+2026-12-22T12:07:28.2838253Z    [1m[96m|[0m                  [1m[93m^^^^^^^^^^[0m
+2026-12-22T12:07:28.2838679Z 
+2026-12-22T12:07:28.2839176Z [1m[93mwarning[0m[1m[97m: constant `CS_ROOT_KINDS` is never used[0m
+2026-12-22T12:07:28.2840039Z   [1m[96m--> [0mcrates\larp-gpu\src\pipeline\cs_canon.rs:33:18
+2026-12-22T12:07:28.2840669Z    [1m[96m|[0m
+2026-12-22T12:07:28.2844425Z [1m[96m33[0m [1m[96m|[0m pub(crate) const CS_ROOT_KINDS: u8 = CS_ROOT_STD | CS_ROOT_RT;
+2026-12-22T12:07:28.2854854Z    [1m[96m|[0m                  [1m[93m^^^^^^^^^^^^^[0m
+2026-12-22T12:07:28.2855331Z 
+2026-12-22T12:07:28.2855827Z [1m[93mwarning[0m[1m[97m: constant `CS_ROOT_REPLACED` is never used[0m
+2026-12-22T12:07:28.2856627Z   [1m[96m--> [0mcrates\larp-gpu\src\pipeline\cs_canon.rs:34:18
+2026-12-22T12:07:28.2857258Z    [1m[96m|[0m
+2026-12-22T12:07:28.2857918Z [1m[96m34[0m [1m[96m|[0m pub(crate) const CS_ROOT_REPLACED: u8 = 4;
+2026-12-22T12:07:28.2858714Z    [1m[96m|[0m                  [1m[93m^^^^^^^^^^^^^^^^[0m
+2026-12-22T12:07:28.2859129Z 
+2026-12-22T12:07:28.2859892Z [1m[93mwarning[0m[1m[97m: function `cs_root_class` is never used[0m
+2026-12-22T12:07:28.2860720Z    [1m[96m--> [0mcrates\larp-gpu\src\pipeline\cs_canon.rs:252:15
+2026-12-22T12:07:28.2861346Z     [1m[96m|[0m
+2026-12-22T12:07:28.2862166Z [1m[96m252[0m [1m[96m|[0m pub(crate) fn cs_root_class(root: Option<&CsCanonRootKey>, replaced: bool) -> u8 {
+2026-12-22T12:07:28.2863055Z     [1m[96m|[0m               [1m[93m^^^^^^^^^^^^^[0m
+2026-12-22T12:07:28.2863479Z 
+2026-12-22T12:07:28.2863950Z [1m[93mwarning[0m[1m[97m: function `stats_snapshot` is never used[0m
+2026-12-22T12:07:28.2865262Z    [1m[96m--> [0mcrates\larp-gpu\src\pipeline\cs_canon.rs:860:15
+2026-12-22T12:07:28.2869806Z     [1m[96m|[0m
+2026-12-22T12:07:28.2870719Z [1m[96m860[0m [1m[96m|[0m pub(crate) fn stats_snapshot() -> (u64, u64, u64, u64) {
+2026-12-22T12:07:28.2871673Z     [1m[96m|[0m               [1m[93m^^^^^^^^^^^^^^[0m
+2026-12-22T12:07:28.2872155Z 
+2026-12-22T12:07:28.2872615Z [1m[93mwarning[0m[1m[97m: function `take_run_own` is never used[0m
+2026-12-22T12:07:28.2873449Z    [1m[96m--> [0mcrates\larp-gpu\src\pipeline\samplers.rs:171:15
+2026-12-22T12:07:28.2874074Z     [1m[96m|[0m
+2026-12-22T12:07:28.2874646Z [1m[96m171[0m [1m[96m|[0m pub(crate) fn take_run_own() -> bool {
+2026-12-22T12:07:28.2875355Z     [1m[96m|[0m               [1m[93m^^^^^^^^^^^^[0m
+2026-12-22T12:07:28.2875784Z 
+2026-12-22T12:07:28.2876233Z [1m[93mwarning[0m[1m[97m: function `identity` is never used[0m
+2026-12-22T12:07:28.2877122Z    [1m[96m--> [0mcrates\larp-gpu\src\pipeline\samplers.rs:179:15
+2026-12-22T12:07:28.2877742Z     [1m[96m|[0m
+2026-12-22T12:07:28.2878329Z [1m[96m179[0m [1m[96m|[0m pub(crate) fn identity() -> &'static [u8] {
+2026-12-22T12:07:28.2896717Z     [1m[96m|[0m               [1m[93m^^^^^^^^[0m
+2026-12-22T12:07:28.2898025Z 
+2026-12-22T12:08:49.6070085Z [1m[93mwarning[0m: `larp-gpu` (lib) generated 30 warnings
+2026-12-22T12:08:54.3339038Z [1m[93mwarning[0m[1m[97m: struct `Window` is never constructed[0m
+2026-12-22T12:08:54.3339741Z    [1m[96m--> [0mapps\larp\src\heap_events\view_guard.rs:104:8
+2026-12-22T12:08:54.3340184Z     [1m[96m|[0m
+2026-12-22T12:08:54.3340555Z [1m[96m104[0m [1m[96m|[0m struct Window {
+2026-12-22T12:08:54.3341010Z     [1m[96m|[0m        [1m[93m^^^^^^[0m
+2026-12-22T12:08:54.3341400Z     [1m[96m|[0m
+2026-12-22T12:08:54.3341967Z     [1m[96m= [0m[1m[97mnote[0m: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+2026-12-22T12:08:54.3342463Z 
+2026-12-22T12:08:54.3342733Z [1m[93mwarning[0m[1m[97m: static `WINDOW` is never used[0m
+2026-12-22T12:08:54.3343314Z    [1m[96m--> [0mapps\larp\src\heap_events\view_guard.rs:111:8
+2026-12-22T12:08:54.3343733Z     [1m[96m|[0m
+2026-12-22T12:08:54.3344477Z [1m[96m111[0m [1m[96m|[0m static WINDOW: Mutex<Option<Window>> = Mutex::new(None);
+2026-12-22T12:08:54.3345023Z     [1m[96m|[0m        [1m[93m^^^^^^[0m
+2026-12-22T12:08:54.3345284Z 
+2026-12-22T12:08:54.3345576Z [1m[93mwarning[0m[1m[97m: constant `LINE_EVERY` is never used[0m
+2026-12-22T12:08:54.3346456Z    [1m[96m--> [0mapps\larp\src\heap_events\view_guard.rs:112:7
+2026-12-22T12:08:54.3346902Z     [1m[96m|[0m
+2026-12-22T12:08:54.3347462Z [1m[96m112[0m [1m[96m|[0m const LINE_EVERY: Duration = Duration::from_secs(5);
+2026-12-22T12:08:54.3348045Z     [1m[96m|[0m       [1m[93m^^^^^^^^^^[0m
+2026-12-22T12:08:54.3348294Z 
+2026-12-22T12:08:54.3348567Z [1m[93mwarning[0m[1m[97m: function `flipped` is never used[0m
+2026-12-22T12:08:54.3349149Z    [1m[96m--> [0mapps\larp\src\heap_events\view_guard.rs:333:15
+2026-12-22T12:08:54.3349589Z     [1m[96m|[0m
+2026-12-22T12:08:54.3349980Z [1m[96m333[0m [1m[96m|[0m pub(super) fn flipped() {
+2026-12-22T12:08:54.3350485Z     [1m[96m|[0m               [1m[93m^^^^^^^[0m
+2026-12-22T12:08:54.3350716Z 
+2026-12-22T12:08:54.3351078Z [1m[93mwarning[0m[1m[97m: function `should_enforce_pipeline` is never used[0m
+2026-12-22T12:08:54.3352062Z     [1m[96m--> [0mapps\larp\src\run.rs:1230:4
+2026-12-22T12:08:54.3352461Z      [1m[96m|[0m
+2026-12-22T12:08:54.3353115Z [1m[96m1230[0m [1m[96m|[0m fn should_enforce_pipeline(bench: bool, enforce_flag: Option<&str>) -> bool {
+2026-12-22T12:08:54.3353856Z      [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^^^^^^^^[0m
+2026-12-22T12:08:54.3354144Z 
+2026-12-22T12:13:02.8446392Z [1m[93mwarning[0m: `larp` (bin "larp") generated 5 warnings
+2026-12-22T12:13:02.8447024Z [1m[92m    Finished[0m `release` profile [optimized + debuginfo] target(s) in 7m 47s

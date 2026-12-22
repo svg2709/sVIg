@@ -145,7 +145,7 @@ fn smoke(source: &Path, out: &Path) -> Result<String> {
     a.input(Input::Pad(4096))?;
     ensure!(a.page == Page::Setup(2));
     draw(&mut a, "")?;
-    click(&mut a, PRESET + 3)?;
+    click(&mut a, PRESET + 1)?;
     draw(&mut a, "")?;
     click(&mut a, NEXT)?;
     a.first_steam = true;
@@ -155,11 +155,11 @@ fn smoke(source: &Path, out: &Path) -> Result<String> {
     ensure!(a.page == Page::Home && a.cfg.meta.setup_done);
     draw(&mut a, "02_home")?;
     ensure!(a.input(Input::Key(13))? == Action::Play);
-    click(&mut a, PRESET + 4)?;
+    click(&mut a, PRESET + 2)?;
     ensure!(store::load_lmb(root)?.graphics.frame_generation == "2x");
     draw(&mut a, "")?;
     click(&mut a, PRESET)?;
-    ensure!(a.active_preset() == "ps5_pro");
+    ensure!(a.active_preset() == "legion_y540_6gb");
     draw(&mut a, "")?;
     click(&mut a, NAV + 1)?;
     draw(&mut a, "03_graphics")?;

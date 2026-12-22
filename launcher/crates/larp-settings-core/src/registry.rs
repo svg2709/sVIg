@@ -207,7 +207,7 @@ macro_rules! registry {
 
 registry! {
     Graphics / Standard / Both {
-        GraphicsPreset, "meta", "profile", "Graphics preset", Restart, UserPersonal, choices!("custom", "ps5_pro", "series_x", "series_s", "low_spec_8gb", "high_end_pc", "low-end", "performance", "restore"), "custom", Engine("graphics_preset");
+        GraphicsPreset, "meta", "profile", "Graphics preset", Restart, UserPersonal, choices!("custom", "legion_y540_6gb", "legion_y540_1440p_hdr", "legion_y540_max_smooth", "ps5_pro", "series_x", "series_s", "low_spec_8gb", "high_end_pc", "low-end", "performance", "restore"), "custom", Engine("graphics_preset");
         Upscaler, "graphics", "upscaler", "Upscaler", FrameReset, Quality, choices!("off", "dlss", "fsr", "dittosr", "xess"), "dlss", Engine("LARP_UPSCALER");
         UpscalerMode, "graphics", "upscaler_mode", "Upscaling quality", FrameReset, Quality, choices!("native", "ultra-quality", "quality", "balanced", "perf", "ultra-perf"), "quality", Engine("LARP_UPSCALER_SCALE");
         DlssPreset, "graphics", "dlss_preset", "DLSS model preset", FrameReset, Quality, choices!("default", "j", "k", "l", "m"), "default", Engine("LARP_DLSS_PRESET");

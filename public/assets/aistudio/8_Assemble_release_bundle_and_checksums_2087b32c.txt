@@ -1,0 +1,64 @@
+﻿2026-12-22T12:13:02.9235917Z ##[group]Run $out = "dist-release"
+2026-12-22T12:13:02.9236377Z [36;1m$out = "dist-release"[0m
+2026-12-22T12:13:02.9236726Z [36;1mNew-Item -ItemType Directory -Force -Path $out | Out-Null[0m
+2026-12-22T12:13:02.9237198Z [36;1mNew-Item -ItemType Directory -Force -Path "$out\bin" | Out-Null[0m
+2026-12-22T12:13:02.9237653Z [36;1mNew-Item -ItemType Directory -Force -Path "$out\presets" | Out-Null[0m
+2026-12-22T12:13:02.9238015Z [36;1m[0m
+2026-12-22T12:13:02.9238331Z [36;1m$launcherExe = "launcher\target\release\larp-launcher.exe"[0m
+2026-12-22T12:13:02.9238699Z [36;1mif (-not (Test-Path $launcherExe)) {[0m
+2026-12-22T12:13:02.9239041Z [36;1m  throw "Expected compiled launcher at $launcherExe"[0m
+2026-12-22T12:13:02.9239354Z [36;1m}[0m
+2026-12-22T12:13:02.9239615Z [36;1mCopy-Item $launcherExe "$out\sVIg.exe" -Force[0m
+2026-12-22T12:13:02.9239911Z [36;1m[0m
+2026-12-22T12:13:02.9240133Z [36;1m$engineStatus = "skipped"[0m
+2026-12-22T12:13:02.9240512Z [36;1mif ($env:BUILD_ENGINE -eq "true" -and (Test-Path "target\release\larp.exe")) {[0m
+2026-12-22T12:13:02.9241066Z [36;1m  Copy-Item "target\release\larp.exe" "$out\bin\larp.exe" -Force[0m
+2026-12-22T12:13:02.9241703Z [36;1m  $engineStatus = "included (x86-64-v3)"[0m
+2026-12-22T12:13:02.9242190Z [36;1m}[0m
+2026-12-22T12:13:02.9242393Z [36;1m[0m
+2026-12-22T12:13:02.9242920Z [36;1mif (Test-Path "lmb.toml") { Copy-Item "lmb.toml" "$out\lmb.toml" -Force }[0m
+2026-12-22T12:13:02.9243396Z [36;1mif (Test-Path "presets") { Copy-Item "presets\*.toml" "$out\presets\" -Force }[0m
+2026-12-22T12:13:02.9243888Z [36;1mif (Test-Path "LICENSE") { Copy-Item "LICENSE" "$out\LICENSE" -Force }[0m
+2026-12-22T12:13:02.9244340Z [36;1mif (Test-Path "README.md") { Copy-Item "README.md" "$out\README.md" -Force }[0m
+2026-12-22T12:13:02.9244697Z [36;1m[0m
+2026-12-22T12:13:02.9244901Z [36;1m@"[0m
+2026-12-22T12:13:02.9245126Z [36;1msVIg Release Metadata[0m
+2026-12-22T12:13:02.9245390Z [36;1mVersion: $env:SVIG_VERSION[0m
+2026-12-22T12:13:02.9245669Z [36;1mTag: $env:SVIG_TAG[0m
+2026-12-22T12:13:02.9245918Z [36;1mCommit: $env:SVIG_SHA[0m
+2026-12-22T12:13:02.9246199Z [36;1mTarget OS: KernelOS 11 23H2 / Windows 11 x64[0m
+2026-12-22T12:13:02.9246688Z [36;1mTarget Hardware: Lenovo Legion Y540-15IRH | i5-9300H (x86-64-v3) | GTX 1660 Ti Mobile 6 GB | 16 GB RAM[0m
+2026-12-22T12:13:02.9247132Z [36;1mLauncher Binary: sVIg.exe[0m
+2026-12-22T12:13:02.9247464Z [36;1mEngine Binary: bin\larp.exe ($engineStatus)[0m
+2026-12-22T12:13:02.9247855Z [36;1mBuilt At (UTC): $(Get-Date -Format "yyyy-MM-ddTHH:mm:ssZ")[0m
+2026-12-22T12:13:02.9248268Z [36;1m"@ | Set-Content -Path "$out\BUILD.txt" -Encoding UTF8[0m
+2026-12-22T12:13:02.9248599Z [36;1m[0m
+2026-12-22T12:13:02.9248891Z [36;1m$hashLines = Get-ChildItem -Path $out -Recurse -File |[0m
+2026-12-22T12:13:02.9249265Z [36;1m  Sort-Object FullName |[0m
+2026-12-22T12:13:02.9249575Z [36;1m  ForEach-Object {[0m
+2026-12-22T12:13:02.9249988Z [36;1m    $rel = [System.IO.Path]::GetRelativePath((Resolve-Path $out).Path, $_.FullName).Replace('\', '/')[0m
+2026-12-22T12:13:02.9250603Z [36;1m    $h = (Get-FileHash -Path $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant()[0m
+2026-12-22T12:13:02.9251035Z [36;1m    "$h  $rel"[0m
+2026-12-22T12:13:02.9251287Z [36;1m  }[0m
+2026-12-22T12:13:02.9251635Z [36;1m$hashLines | Set-Content -Path "$out\SHA256SUMS.txt" -Encoding ASCII[0m
+2026-12-22T12:13:02.9252008Z [36;1m[0m
+2026-12-22T12:13:02.9252285Z [36;1m$zipName = "sVIg-$env:SVIG_VERSION-win-x64-y540.zip"[0m
+2026-12-22T12:13:02.9252752Z [36;1mCompress-Archive -Path "$out\*" -DestinationPath $zipName -Force[0m
+2026-12-22T12:13:02.9253176Z [36;1mCopy-Item "$out\sVIg.exe" "sVIg.exe" -Force[0m
+2026-12-22T12:13:02.9253560Z [36;1mCopy-Item "$out\SHA256SUMS.txt" "SHA256SUMS.txt" -Force[0m
+2026-12-22T12:13:02.9253923Z [36;1mWrite-Host "Packaged $zipName"[0m
+2026-12-22T12:13:02.9318723Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-22T12:13:02.9321128Z env:
+2026-12-22T12:13:02.9321387Z   CARGO_TERM_COLOR: always
+2026-12-22T12:13:02.9321665Z   LARP_DXC_JOBS: 4
+2026-12-22T12:13:02.9321934Z   RUSTFLAGS: -C target-cpu=x86-64-v3
+2026-12-22T12:13:02.9322272Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-22T12:13:02.9322583Z   CARGO_INCREMENTAL: 0
+2026-12-22T12:13:02.9322851Z   CACHE_ON_FAILURE: false
+2026-12-22T12:13:02.9323201Z   DXC: C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\x64\dxc.exe
+2026-12-22T12:13:02.9323587Z   SVIG_VERSION: 0.8.2-svig.2
+2026-12-22T12:13:02.9323893Z   SVIG_TAG: v0.8.2-svig.2
+2026-12-22T12:13:02.9324155Z   SVIG_SHA: 49de91d
+2026-12-22T12:13:02.9324403Z   BUILD_ENGINE: true
+2026-12-22T12:13:02.9324655Z ##[endgroup]
+2026-12-22T12:13:05.1875097Z Packaged sVIg-0.8.2-svig.2-win-x64-y540.zip

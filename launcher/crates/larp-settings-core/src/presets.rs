@@ -51,19 +51,22 @@ impl fmt::Display for PresetError {
 
 impl std::error::Error for PresetError {}
 
-pub static BUILTIN_PRESETS: LazyLock<[Preset; 5]> = LazyLock::new(|| {
+pub static BUILTIN_PRESETS: LazyLock<[Preset; 3]> = LazyLock::new(|| {
     [
-        builtin("ps5_pro", "series-x", "balanced", true, true, PS5_PRO_GAME),
-        builtin("series_x", "series-x", "quality", false, true, &[]),
-        builtin("series_s", "series-s", "balanced", false, false, &[]),
-        builtin("low_spec_8gb", "series-s", "quality", false, false, &[]),
+        builtin("legion_y540_6gb", "quality", 0.5, 3200, Y540_FIDELITY_GAME),
         builtin(
-            "high_end_pc",
-            "series-x",
+            "legion_y540_1440p_hdr",
             "balanced",
-            true,
-            true,
-            HIGH_END_GAME,
+            0.7,
+            2900,
+            Y540_HDR_GAME,
+        ),
+        builtin(
+            "legion_y540_max_smooth",
+            "perf",
+            0.6,
+            2800,
+            Y540_SMOOTH_GAME,
         ),
     ]
 });
@@ -85,37 +88,36 @@ fn all_quality_keys() -> BTreeSet<(&'static str, &'static str)> {
 
 fn builtin(
     name: &str,
-    console: &str,
     mode: &str,
-    rr: bool,
-    boost: bool,
+    sharpening: f64,
+    stream_budget: i64,
     game: &[(&'static str, &str)],
 ) -> Preset {
     let mut doc = LmbDoc::new();
-    let low_spec = name == "low_spec_8gb";
-    let beer_rr = matches!(name, "ps5_pro" | "high_end_pc");
-    doc.set("meta", "console", console);
+    doc.set("meta", "console", "series-s");
     for (key, value) in [
-        ("upscaler", "dlss"),
+        ("upscaler", "fsr"),
         ("upscaler_mode", mode),
         ("rr_mode", "default"),
-        ("fg_backend", "auto"),
+        ("fg_backend", "fsr"),
         ("fg_multiplier", "2x"),
-        (
-            "latency_mode",
-            if boost { "reflex_boost" } else { "reflex" },
-        ),
-        ("low_memory", if low_spec { "on" } else { "auto" }),
-        ("ui_half", "default"),
-        ("vram_limit", if low_spec { "85" } else { "off" }),
+        ("latency_mode", "reflex_boost"),
+        ("sharpen_mode", "cas"),
+        ("texture_detail", "full"),
+        ("low_memory", "on"),
+        ("ui_half", "off"),
+        ("vram_limit", "90"),
         ("rr_rt_blend", "off"),
-        ("rt_ultra", if beer_rr { "crisp" } else { "off" }),
+        ("rt_ultra", "off"),
         ("dlss_preset", "default"),
     ] {
         doc.set("graphics", key, value);
     }
+    doc.set("graphics", "sharpening", LmbValue::Float(sharpening));
     for (key, value) in [
-        ("ray_reconstruction", rr),
+        ("ray_reconstruction", false),
+        ("rr_raw", false),
+        ("dlss_nr", false),
         ("tree_tessellation", false),
         ("rt_gi_ultra", false),
         ("hair_tile_shadows", true),
@@ -126,14 +128,8 @@ fn builtin(
     ] {
         doc.set("graphics", key, LmbValue::Bool(value));
     }
-    doc.set(
-        "graphics",
-        "stream_budget",
-        LmbValue::Int(if low_spec { 3600 } else { 0 }),
-    );
-    if beer_rr {
-        doc.set("graphics", "rr_raw", LmbValue::Bool(true));
-    }
+    doc.set("graphics", "mfg_unlocker", "off");
+    doc.set("graphics", "stream_budget", LmbValue::Int(stream_budget));
 
     // Built-in presets own and reset EVERY PresetScope::Quality row and EVERY
     // RAW_BLOCK_REGISTRY key not explicitly stamped by this preset.
@@ -355,120 +351,74 @@ fn validated(section: &str, key: &str, value: &LmbValue) -> Option<LmbValue> {
     canonical_value(def, value)
 }
 
-const HIGH_END_GAME: &[(&str, &str)] = &[
-    ("lighting_quality", "ultra"),
-    ("particle_quality", "ultra"),
-    ("subsurface_scatter_quality", "ultra"),
-    ("tessellation", "ultra"),
-    ("texture_quality", "ultra"),
-    ("volumetrics_quality", "ultra"),
+const Y540_FIDELITY_GAME: &[(&str, &str)] = &[
+    ("directional_shadow_quality", "high"),
+    ("local_shadow_quality", "medium"),
+    ("soft_shadows", "high"),
+    ("volumetrics_quality", "medium"),
+    ("reflection_quality", "high"),
     ("water_quality", "high"),
-    ("async_compute_enabled", "off"),
-    ("damage_models_enabled", "on"),
-    ("decal_quality", "ultra"),
-    ("decoration_resolution_shift", "0"),
-    ("deepsurface_quality", "high"),
-    ("fur_display_quality", "ultra"),
-    ("hair_gpu_memory_budget", "ultra"),
-    ("hair_simulation_quality", "ultra"),
-    ("tex_lod_scale_global", "4"),
-    ("tex_lod_scale_mat_high", "1"),
-    ("tex_lod_scale_mat_med", "2"),
-    ("tex_lod_scale_mat_low", "2"),
-    ("tex_lod_scale_buildings", "2"),
-    ("tex_lod_scale_objects", "2"),
-    ("tex_lod_scale_hd", "4"),
-    ("tex_lod_scale_orphan_hd", "4"),
-    ("tex_lod_scale_lod", "8"),
-    ("tex_lod_scale_slod1", "16"),
-    ("tex_lod_scale_slod2", "32"),
-    ("tex_lod_scale_slod3", "64"),
-    ("tex_lod_scale_slod4", "128"),
-    ("small_cull_threshold", "4"),
-    ("max_tex_upgrades_per_frame", "40"),
-    ("texture_streaming_quality", "ultra"),
-    ("ped_max_texture_quality", "ultra"),
-    ("ped_prop_max_texture_quality", "ultra"),
-    ("pom_quality", "ultra"),
-    ("shadow_alpha_shadow_quality", "high"),
-    ("shadow_alpha_tinted_shadows", "on"),
-    ("shadow_grass_shadows", "ultra"),
-    ("shadow_long_shadows", "on"),
-    ("shadow_particle_shadows", "on"),
-    ("ssro_sample_count", "8"),
-    ("vehicle_lod_bias", "-0.5"),
-    ("vehicle_max_texture_quality", "ultra"),
-    ("vehicle_hd_count", "8"),
-    ("volumetrics_lighting_quality", "ultra"),
-    ("volumetrics_raymarch_resolution_unclamped", "on"),
-    ("water_lighting_quality", "ultra"),
-    ("water_simulation_quality", "ultra"),
-    ("water_surface_wave_sim_quality", "ultra"),
-    ("water_tessellation_quality", "ultra"),
-    ("weapon_max_texture_quality", "ultra"),
-    ("map_msaa", "on"),
-    ("vrs_enabled", "off"),
-    ("timecycle_quality", "ultra"),
-    ("manual_mip_bias", "0"),
-    ("bvh_quality", "ultra+"),
-    ("rt_directional_shadows", "low"),
-    ("rt_lod_light_shadows", "on"),
-    ("rt_dynamic_shadows", "on"),
-    ("global_illumination_quality", "high"),
-    ("reflection_quality", "ultra"),
-    ("mirror_quality", "ultra"),
-    ("directional_shadow_quality", "ultra"),
-    ("local_shadow_quality", "ultra"),
-    ("shadow_soft_shadows", "ultra"),
-    ("directional_screen_space_shadow_quality", "3"),
-];
-
-const PS5_PRO_GAME: &[(&str, &str)] = &[
-    ("lighting_quality", "high"),
-    ("particle_quality", "high"),
-    ("subsurface_scatter_quality", "high"),
-    ("tessellation", "high"),
     ("texture_quality", "high"),
-    ("volumetrics_quality", "high"),
-    ("water_quality", "high"),
-    ("async_compute_enabled", "off"),
-    ("damage_models_enabled", "on"),
-    ("decal_quality", "high"),
-    ("decoration_resolution_shift", "0"),
-    ("deepsurface_quality", "high"),
-    ("fur_display_quality", "high"),
-    ("hair_gpu_memory_budget", "high"),
-    ("hair_simulation_quality", "high"),
-    ("max_tex_upgrades_per_frame", "20"),
     ("texture_streaming_quality", "high"),
-    ("ped_max_texture_quality", "ultra"),
-    ("ped_prop_max_texture_quality", "ultra"),
-    ("pom_quality", "high"),
-    ("shadow_alpha_shadow_quality", "high"),
-    ("shadow_alpha_tinted_shadows", "on"),
-    ("shadow_grass_shadows", "high"),
-    ("shadow_long_shadows", "on"),
-    ("shadow_particle_shadows", "on"),
-    ("vehicle_max_texture_quality", "ultra"),
-    ("vehicle_hd_count", "2"),
-    ("volumetrics_lighting_quality", "medium"),
-    ("volumetrics_raymarch_resolution_unclamped", "on"),
+    ("lighting_quality", "high"),
+    ("timecycle_quality", "high"),
     ("water_lighting_quality", "high"),
     ("water_simulation_quality", "high"),
     ("water_surface_wave_sim_quality", "high"),
-    ("weapon_max_texture_quality", "high"),
-    ("map_msaa", "on"),
-    ("vrs_enabled", "off"),
-    ("timecycle_quality", "medium"),
-    ("bvh_quality", "ultra"),
-    ("rt_directional_shadows", "low"),
-    ("rt_lod_light_shadows", "on"),
-    ("rt_dynamic_shadows", "on"),
-    ("global_illumination_quality", "high"),
-    ("reflection_quality", "high"),
     ("mirror_quality", "high"),
+    ("vrs_enabled", "on"),
+    ("vehicle_hd_count", "2"),
+    ("max_tex_upgrades_per_frame", "10"),
+    ("rt_directional_shadows", "low"),
+    ("rt_lod_light_shadows", "off"),
+    ("rt_dynamic_shadows", "off"),
+    ("directional_screen_space_shadow_quality", "2"),
+];
+
+const Y540_HDR_GAME: &[(&str, &str)] = &[
     ("directional_shadow_quality", "high"),
     ("local_shadow_quality", "medium"),
-    ("shadow_soft_shadows", "high"),
-    ("directional_screen_space_shadow_quality", "2"),
+    ("soft_shadows", "medium"),
+    ("volumetrics_quality", "low"),
+    ("reflection_quality", "high"),
+    ("water_quality", "high"),
+    ("texture_quality", "high"),
+    ("texture_streaming_quality", "high"),
+    ("lighting_quality", "high"),
+    ("timecycle_quality", "high"),
+    ("water_lighting_quality", "high"),
+    ("water_simulation_quality", "high"),
+    ("water_surface_wave_sim_quality", "high"),
+    ("mirror_quality", "high"),
+    ("vrs_enabled", "on"),
+    ("vehicle_hd_count", "1"),
+    ("max_tex_upgrades_per_frame", "5"),
+    ("rt_directional_shadows", "low"),
+    ("rt_lod_light_shadows", "off"),
+    ("rt_dynamic_shadows", "off"),
+    ("directional_screen_space_shadow_quality", "1"),
+];
+
+const Y540_SMOOTH_GAME: &[(&str, &str)] = &[
+    ("directional_shadow_quality", "medium"),
+    ("local_shadow_quality", "low"),
+    ("soft_shadows", "low"),
+    ("volumetrics_quality", "low"),
+    ("reflection_quality", "medium"),
+    ("water_quality", "high"),
+    ("texture_quality", "high"),
+    ("texture_streaming_quality", "medium"),
+    ("lighting_quality", "high"),
+    ("timecycle_quality", "high"),
+    ("water_lighting_quality", "medium"),
+    ("water_simulation_quality", "medium"),
+    ("water_surface_wave_sim_quality", "medium"),
+    ("mirror_quality", "medium"),
+    ("vrs_enabled", "on"),
+    ("vehicle_hd_count", "1"),
+    ("max_tex_upgrades_per_frame", "5"),
+    ("rt_directional_shadows", "low"),
+    ("rt_lod_light_shadows", "off"),
+    ("rt_dynamic_shadows", "off"),
+    ("directional_screen_space_shadow_quality", "1"),
 ];

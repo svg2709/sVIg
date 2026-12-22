@@ -25,7 +25,8 @@ concurrency:
 env:
   CARGO_TERM_COLOR: always
   LARP_DXC_JOBS: '4'
-  RUSTFLAGS: '-C target-cpu=x86-64-v3'
+  RUSTFLAGS: '-C target-cpu=x86-64-v3 -A dead_code'
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: 'true'
 
 jobs:
   release-windows:
@@ -43,7 +44,7 @@ jobs:
         id: version
         shell: pwsh
         run: |
-          $base = "0.8.2"
+          $base = "0.8.3"
           $run = "${{ github.run_number }}"
           $version = "$base-svig.$run"
           $tag = "v$version"
@@ -53,9 +54,10 @@ jobs:
           "short_sha=$sha" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
           Write-Host "Release version: $version (tag: $tag, commit: $sha)"
 
-      - name: Install Rust stable toolchain (MSVC)
-        uses: dtolnay/rust-toolchain@stable
+      - name: Install Rust 1.98.1 toolchain (MSVC)
+        uses: dtolnay/rust-toolchain@master
         with:
+          toolchain: '1.98.1'
           targets: x86_64-pc-windows-msvc
 
       - name: Cache Cargo dependencies (engine + launcher)
@@ -63,7 +65,7 @@ jobs:
         with:
           workspaces: |
             . -> target
-            launcher -> launcher/target
+            launcher -> target
           key: svig-x86-64-v3
 
       - name: Build sVIg launcher (native Rust)
@@ -113,6 +115,8 @@ jobs:
             $engineStatus = "included (x86-64-v3)"
           }
 
+          @{ version = "v0.8.3" } | ConvertTo-Json -Compress | Set-Content -Path "$out\bin\version.json" -Encoding UTF8
+
           if (Test-Path "lmb.toml") { Copy-Item "lmb.toml" "$out\lmb.toml" -Force }
           if (Test-Path "presets") { Copy-Item "presets\*.toml" "$out\presets\" -Force }
           if (Test-Path "LICENSE") { Copy-Item "LICENSE" "$out\LICENSE" -Force }
@@ -141,7 +145,6 @@ jobs:
 
           $zipName = "sVIg-$env:SVIG_VERSION-win-x64-y540.zip"
           Compress-Archive -Path "$out\*" -DestinationPath $zipName -Force
-          Copy-Item "$out\sVIg.exe" "sVIg.exe" -Force
           Copy-Item "$out\SHA256SUMS.txt" "SHA256SUMS.txt" -Force
           Write-Host "Packaged $zipName"
 
@@ -158,14 +161,15 @@ jobs:
             ### Included
             - `sVIg.exe` — Native Rust launcher customized for sVIg
             - `bin/larp.exe` — Native D3D12 engine (`x86-64-v3`, when enabled)
-            - `lmb.toml` — Default GTX 1660 Ti 6 GB configuration (FSR 2x FG, Reflex Boost, HDR, Ultimate Edition, Vice City Pack, KBM primary)
+            - `bin/version.json` — Engine compatibility manifest (`v0.8.3`)
+            - `lmb.toml` — Default GTX 1660 Ti 6 GB configuration (`D:\Games\GTA VI`, FSR 2x FG, Reflex Boost, HDR, Ultimate Edition, Vice City Pack, KBM primary)
             - `presets/legion_y540_*.toml` — 1080p Fidelity, 1440p Crisp HDR, and 1080p Max Smooth presets
             - `BUILD.txt` & `SHA256SUMS.txt`
 
             ### Notes
+            - Extract the zip to a folder and run `sVIg.exe`.
             - Reminder: monitor your `-144 mV` i5-9300H undervolt during first-run full shader prewarming.
             - Check `BUILD.txt` for exact commit SHA and component status.
           files: |
             sVIg-${{ steps.version.outputs.version }}-win-x64-y540.zip
-            sVIg.exe
             SHA256SUMS.txt
