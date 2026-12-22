@@ -1,7 +1,7 @@
 use super::*;
 use art::SLOTS;
 const MAX: u64 = 16 << 20;
-const NAME: &str = "LMB Launcher (Larp More Better)";
+const NAME: &str = "sVIg (larp-more-better)";
 #[derive(Clone, Debug, PartialEq)]
 enum Data {
     Object(Vec<Node>),

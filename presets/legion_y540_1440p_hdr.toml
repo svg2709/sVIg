@@ -1,0 +1,48 @@
+# sVIg Preset — Legion Y540 1440p Crisp HDR (6 GB GTX 1660 Ti)
+[meta]
+name = "Legion Y540 6GB (1440p Crisp HDR)"
+console = "series-s"
+
+[graphics]
+upscaler = "fsr"
+upscaler_mode = "balanced"
+ray_reconstruction = false
+rr_raw = false
+rt_gi_ultra = false
+rt_ultra = "off"
+dlss_nr = false
+mfg_unlocker = "off"
+fg_backend = "fsr"
+fg_multiplier = "2x"
+latency_mode = "reflex_boost"
+sharpen_mode = "cas"
+sharpening = 0.7
+texture_detail = "full"
+aniso_16 = true
+low_memory = "on"
+vram_limit = "85"
+stream_budget = 2900
+ui_half = "off"
+directional_shadow_quality = "high"
+local_shadow_quality = "medium"
+soft_shadows = "medium"
+volumetrics_quality = "low"
+reflection_quality = "high"
+water_quality = "high"
+
+[raw_block]
+texture_quality = "high"
+texture_streaming_quality = "high"
+lighting_quality = "high"
+timecycle_quality = "high"
+water_lighting_quality = "high"
+water_simulation_quality = "high"
+water_surface_wave_sim_quality = "high"
+mirror_quality = "high"
+vrs_enabled = "on"
+vehicle_hd_count = "1"
+max_tex_upgrades_per_frame = "5"
+rt_directional_shadows = "low"
+rt_lod_light_shadows = "off"
+rt_dynamic_shadows = "off"
+directional_screen_space_shadow_quality = "1"

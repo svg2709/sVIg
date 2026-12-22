@@ -1,0 +1,99 @@
+# sVIg default configuration — Lenovo Legion Y540-15IRH (KernelOS 11 23H2)
+# GPU: NVIDIA GeForce GTX 1660 Ti Mobile (5.83 GiB usable, TU116 — no RT/Tensor)
+# CPU: Intel Core i5-9300H (4C/8T) @ 4.10 GHz (-144 mV undervolt) | RAM: 15.88 GiB
+# Display: R27qe Gen2 2560x1440 200 Hz HDR | Input: Keyboard & Mouse primary
+
+[meta]
+console = "series-s"
+profile = "custom"
+
+[graphics]
+upscaler = "fsr"
+upscaler_mode = "quality"
+dlss_preset = "default"
+ray_reconstruction = false
+rr_mode = "default"
+rr_raw = false
+rr_rt_blend = "off"
+rt_ultra = "off"
+rt_gi_ultra = false
+dlss_nr = false
+mfg_unlocker = "off"
+fg_backend = "fsr"
+fg_multiplier = "2x"
+fg_camera = "projection"
+latency_mode = "reflex_boost"
+frame_warp_with_fg = false
+sharpen_mode = "cas"
+sharpening = 0.5
+texture_detail = "full"
+texture_bias = "auto"
+aniso_16 = true
+hair_tile_shadows = true
+tree_tessellation = false
+weather_fix = true
+rain_fix = true
+water_disturber_order = true
+low_memory = "on"
+vram_limit = "85"
+card_budget = 5120
+stream_budget = 3200
+prewarm_tier = "full"
+ui_half = "off"
+directional_shadow_quality = "high"
+local_shadow_quality = "medium"
+soft_shadows = "high"
+volumetrics_quality = "medium"
+reflection_quality = "high"
+water_quality = "high"
+
+[display]
+resolution = "1920x1080"
+window_mode = "borderless"
+frame_pacing = "auto_vrr"
+hdr = true
+hdr_auto = true
+hdr_tonemap = "renodx"
+hdr_paper_white = 203
+no_tearing = false
+vsync = false
+sync_interval = 0
+
+[controls]
+kbm_enabled = true
+mixed_input = false
+prompts = "keys"
+ds_haptics = false
+ds_ps5_feel = "off"
+ds_triggers = false
+ds_trigger_rumble = false
+ds_speaker = false
+ds_police_radio = false
+ds_lightbar = false
+ds_touchpad_map = false
+
+[addons]
+ultimate_edition = true
+vice_city_pack = true
+
+[ui]
+perf_overlay = "mini"
+perf_overlay_style = "modern"
+panel_corner = "top-right"
+
+[raw_block]
+texture_quality = "high"
+texture_streaming_quality = "high"
+lighting_quality = "high"
+timecycle_quality = "high"
+water_lighting_quality = "high"
+water_simulation_quality = "high"
+water_surface_wave_sim_quality = "high"
+mirror_quality = "high"
+vrs_enabled = "on"
+vehicle_hd_count = "2"
+max_tex_upgrades_per_frame = "10"
+rt_directional_shadows = "low"
+rt_lod_light_shadows = "off"
+rt_dynamic_shadows = "off"
+directional_screen_space_shadow_quality = "2"

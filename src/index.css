@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-void: #07060b;
+  --color-surface-base: #0d0b14;
+  --color-raised: #15121f;
+  --color-overlay: #1d1929;
+  --color-hover: #262136;
+
+  --color-ink: #f7f2ee;
+  --color-ink-secondary: #bdb4c8;
+  --color-ink-tertiary: #958ca3;
+  --color-ink-disabled: #6a6377;
+
+  --color-hairline: #2e2840;
+  --color-border-strong: #4a4160;
+  --color-border-control: #756b8c;
+
+  --color-sunset: #ffa27a;
+  --color-coral: #ff7f8e;
+  --color-magenta: #ff5fa2;
+  --color-pink: #ff4f9a;
+  --color-pink-soft: #ff9bc4;
+  --color-cyan: #4fe3f0;
+  --color-focus: #ff5fa2;
+  --color-on-accent: #14090c;
+
+  --color-ok: #3ddc97;
+  --color-info: #6cb8ff;
+  --color-warn: #ffc24b;
+  --color-danger: #ff4d5e;
+  --color-danger-text: #ff7a86;
+  --color-experimental: #b79cff;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    font-family: var(--font-sans);
+    background-color: var(--color-surface-base);
+    color: var(--color-ink);
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    outline-color: var(--color-focus);
+  }
+}
+
+.dusk-backdrop {
+  background:
+    radial-gradient(ellipse 85% 55% at 88% 0%, rgba(255, 95, 162, 0.2), transparent 60%),
+    radial-gradient(ellipse 65% 45% at 12% 8%, rgba(255, 127, 142, 0.14), transparent 55%),
+    radial-gradient(ellipse 55% 40% at 50% 100%, rgba(255, 95, 162, 0.08), transparent 60%),
+    #0d0b14;
+}
+
+.sunset-gradient {
+  background-image: linear-gradient(135deg, #ffa27a 0%, #ff7f8e 42%, #ff5fa2 100%);
+}
+
+.pink-gradient {
+  background-image: linear-gradient(135deg, #ff7f8e 0%, #ff5fa2 60%, #e13c8a 100%);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

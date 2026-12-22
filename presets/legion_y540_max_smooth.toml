@@ -1,0 +1,48 @@
+# sVIg Preset — Legion Y540 1080p Max Smooth (6 GB GTX 1660 Ti + i5-9300H)
+[meta]
+name = "Legion Y540 6GB (1080p Max Smooth)"
+console = "series-s"
+
+[graphics]
+upscaler = "fsr"
+upscaler_mode = "perf"
+ray_reconstruction = false
+rr_raw = false
+rt_gi_ultra = false
+rt_ultra = "off"
+dlss_nr = false
+mfg_unlocker = "off"
+fg_backend = "fsr"
+fg_multiplier = "2x"
+latency_mode = "reflex_boost"
+sharpen_mode = "cas"
+sharpening = 0.6
+texture_detail = "full"
+aniso_16 = true
+low_memory = "on"
+vram_limit = "85"
+stream_budget = 2800
+ui_half = "off"
+directional_shadow_quality = "medium"
+local_shadow_quality = "low"
+soft_shadows = "low"
+volumetrics_quality = "low"
+reflection_quality = "medium"
+water_quality = "high"
+
+[raw_block]
+texture_quality = "high"
+texture_streaming_quality = "medium"
+lighting_quality = "high"
+timecycle_quality = "high"
+water_lighting_quality = "medium"
+water_simulation_quality = "medium"
+water_surface_wave_sim_quality = "medium"
+mirror_quality = "medium"
+vrs_enabled = "on"
+vehicle_hd_count = "1"
+max_tex_upgrades_per_frame = "5"
+rt_directional_shadows = "low"
+rt_lod_light_shadows = "off"
+rt_dynamic_shadows = "off"
+directional_screen_space_shadow_quality = "1"
